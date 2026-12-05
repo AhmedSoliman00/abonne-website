@@ -42,10 +42,10 @@ export function NavbarV3({
           href={currentPath}
           className="flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#FB6602]"
         >
-          <div className="overflow-hidden rounded-xl border border-white/15">
+          <div className="overflow-hidden rounded-xl border border-white/15 shadow-sm">
             <Image
-              src="/brand/ab-logo-navy-go.jpg"
-              alt="Abonne Go"
+              src="/brand/ab-logo-orange.jpg"
+              alt="Abonne"
               width={40}
               height={40}
               priority

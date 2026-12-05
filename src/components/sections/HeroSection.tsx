@@ -83,13 +83,13 @@ export async function HeroSection({ locale }: HeroSectionProps) {
             {/* Floating Live ETA Status Pill */}
             <div className="absolute bottom-4 start-4 end-4 sm:start-5 sm:end-auto sm:max-w-xs">
               <div className="flex items-center gap-3 rounded-2xl border border-white/60 bg-white/92 p-3.5 shadow-xl backdrop-blur-md">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#ef7b3e] text-white shadow-sm">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FB6602] shadow-sm">
                   <Image
-                    src="/brand/abonne-app-icon.webp"
+                    src="/brand/ab-logo-orange.jpg"
                     alt="Abonne App"
-                    width={36}
-                    height={36}
-                    className="h-8 w-8 rounded-lg object-cover"
+                    width={44}
+                    height={44}
+                    className="h-full w-full object-cover"
                   />
                 </div>
                 <div className="min-w-0">

@@ -18,16 +18,21 @@ export async function Navbar({ locale, currentPath = '/' }: NavbarProps) {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           href={currentPath}
-          className="flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#ef7b3e]"
+          className="flex shrink-0 items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#FB6602]"
         >
-          <Image
-            src="/brand/abonne_logo.svg"
-            alt="Abonne"
-            width={124}
-            height={48}
-            priority
-            className="h-9 w-auto object-contain"
-          />
+          <div className="overflow-hidden rounded-xl shadow-sm">
+            <Image
+              src="/brand/ab-logo-orange.jpg"
+              alt="Abonne"
+              width={40}
+              height={40}
+              priority
+              className="h-9 w-9 object-cover"
+            />
+          </div>
+          <span className="text-lg font-black tracking-tight text-[#051D3F]">
+            Abonne
+          </span>
         </Link>
 
         <nav

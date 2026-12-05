@@ -132,10 +132,12 @@ export async function buildPageMetadata({
     },
     icons: {
       icon: [
-        { url: '/brand/abonne_mini_logo.svg', type: 'image/svg+xml' },
-        { url: '/brand/og-whatsapp-square.jpg', type: 'image/jpeg', sizes: '600x600' },
+        { url: '/favicon.ico', sizes: 'any' },
+        { url: '/brand/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+        { url: '/brand/icon-192.png', type: 'image/png', sizes: '192x192' },
       ],
-      apple: '/brand/abonne-app-icon.webp',
+      shortcut: '/favicon.ico',
+      apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
     },
   };
 }
