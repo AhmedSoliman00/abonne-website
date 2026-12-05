@@ -1,0 +1,93 @@
+import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+
+interface FooterProps {
+  locale: 'ar' | 'en';
+}
+
+export async function Footer({ locale }: FooterProps) {
+  const t = await getTranslations({ locale, namespace: 'footer' });
+  const navT = await getTranslations({ locale, namespace: 'nav' });
+
+  return (
+    <footer className="border-t border-[#2c4059]/10 bg-[#2c4059] text-white">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-4">
+          <div className="space-y-4 md:col-span-1">
+            <div className="inline-flex rounded-2xl bg-white px-3.5 py-2">
+              <Image
+                src="/brand/abonne_logo.svg"
+                alt="Abonne"
+                width={118}
+                height={44}
+                className="h-8 w-auto object-contain"
+              />
+            </div>
+            <p className="text-sm text-white/75">{t('tagline')}</p>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ef7b3e]">
+              {t('productHeading')}
+            </h3>
+            <ul className="space-y-2 text-sm text-white/80">
+              <li>
+                <a href="#problem" className="transition hover:text-white">
+                  {navT('problem')}
+                </a>
+              </li>
+              <li>
+                <a href="#how-it-works" className="transition hover:text-white">
+                  {navT('howItWorks')}
+                </a>
+              </li>
+              <li>
+                <a href="#benefits" className="transition hover:text-white">
+                  {navT('benefits')}
+                </a>
+              </li>
+              <li>
+                <Link href="/download" className="transition hover:text-white">
+                  {t('download')}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ef7b3e]">
+              {t('legalHeading')}
+            </h3>
+            <ul className="space-y-2 text-sm text-white/80">
+              <li>
+                <Link href="/privacy" className="transition hover:text-white">
+                  {t('privacy')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="transition hover:text-white">
+                  {t('terms')}
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ef7b3e]">
+              {t('schoolsHeading')}
+            </h3>
+            <div className="rounded-2xl border border-white/15 bg-white/5 p-4 text-sm text-white/85">
+              {t('schoolsSoon')}
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/60 sm:text-start">
+          {t('copyright', { year: new Date().getFullYear() })}
+        </div>
+      </div>
+    </footer>
+  );
+}
+
