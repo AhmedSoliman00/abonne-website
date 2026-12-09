@@ -38,19 +38,22 @@ export async function Footer({ locale }: FooterProps) {
             </h3>
             <ul className="space-y-2 text-sm text-white/80">
               <li>
-                <a href="#problem" className="transition hover:text-white">
+                <Link href="/#problem" className="transition hover:text-white">
                   {navT('problem')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#how-it-works" className="transition hover:text-white">
+                <Link
+                  href="/#how-it-works"
+                  className="transition hover:text-white"
+                >
                   {navT('howItWorks')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#benefits" className="transition hover:text-white">
+                <Link href="/#benefits" className="transition hover:text-white">
                   {navT('benefits')}
-                </a>
+                </Link>
               </li>
               <li>
                 <Link href="/download" className="transition hover:text-white">
@@ -82,9 +85,15 @@ export async function Footer({ locale }: FooterProps) {
             <h3 className="text-xs font-bold uppercase tracking-wider text-[#ef7b3e]">
               {t('schoolsHeading')}
             </h3>
-            <div className="rounded-2xl border border-white/15 bg-white/5 p-4 text-sm text-white/85">
-              {t('schoolsSoon')}
-            </div>
+            <Link
+              href="/institutions"
+              className="block rounded-2xl border border-white/15 bg-white/5 p-4 text-sm text-white/85 transition hover:border-[#FB6602]/60 hover:bg-white/10"
+            >
+              <p>{t('schoolsSoon')}</p>
+              <p className="mt-2 text-xs font-extrabold text-[#FB6602]">
+                {t('schoolsCta')} →
+              </p>
+            </Link>
           </div>
         </div>
 

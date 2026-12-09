@@ -18,6 +18,7 @@ import {
 import { SuccessSection } from '@/components/sections/SuccessSection';
 import { LeadMagnetSection } from '@/components/sections/LeadMagnetSection';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
+import { InstitutionsBannerSection } from '@/components/sections/InstitutionsBannerSection';
 import { ClosingSection } from '@/components/sections/ClosingSection';
 import { SOCIAL_PROOF_PLACEHOLDERS } from '@/config/social-proof';
 
@@ -62,6 +63,17 @@ export default async function HomePage({
     items: Array<{ quote: string; author: string; role: string; tag: string }>;
   };
   const telemetryMsg = messages.telemetry as StoryTelemetryCopy;
+  const institutionsBannerMsg = (
+    messages.institutions as {
+      homeBanner: {
+        eyebrow: string;
+        headline: string;
+        description: string;
+        cta: string;
+        pills: string[];
+      };
+    }
+  ).homeBanner;
 
   const numberLocale = locale === 'ar' ? 'ar-EG' : 'en-US';
   const reviewsFormatted = SOCIAL_PROOF_PLACEHOLDERS.reviewsCount.toLocaleString(
@@ -163,6 +175,16 @@ export default async function HomePage({
           headline={tTestimonials('headline')}
           placeholderNotice={tTestimonials('placeholderNotice')}
           items={testimonialsMsg.items}
+        />
+
+        {/* B2B Institutions Banner */}
+        <InstitutionsBannerSection
+          locale={locale}
+          eyebrow={institutionsBannerMsg.eyebrow}
+          headline={institutionsBannerMsg.headline}
+          description={institutionsBannerMsg.description}
+          cta={institutionsBannerMsg.cta}
+          pills={institutionsBannerMsg.pills}
         />
 
         {/* 8. Closing Banner */}

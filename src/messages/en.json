@@ -9,6 +9,7 @@
     "howItWorks": "How It Works",
     "benefits": "Benefits",
     "guide": "Safety Guide",
+    "institutions": "For Institutions",
     "cta": "Download Abonne Free",
     "switchLocale": "عربي"
   },
@@ -231,7 +232,8 @@
     "productHeading": "Product",
     "legalHeading": "Legal & Privacy",
     "schoolsHeading": "For Institutions",
-    "schoolsSoon": "For Schools & Clubs — Dedicated portal coming soon",
+    "schoolsSoon": "For International, Private Schools & Nurseries — Fleet & Link live now",
+    "schoolsCta": "Explore Institution Solutions & Request a Demo",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
     "download": "Download App",
@@ -317,6 +319,183 @@
     "planStatus": "3 steps • Ready in 1 minute",
     "successEta": "Arrived at home stop",
     "successStatus": "Safe arrival confirmed ✓"
+  },
+  "institutions": {
+    "meta": {
+      "title": "Abonne For Institutions | Operations Dashboard & Live Radar (Fleet & Link)",
+      "description": "Visibility across all student transportation for international, American, private schools & nurseries — operate your own Fleet or monitor associated vehicles with Link."
+    },
+    "homeBanner": {
+      "eyebrow": "For International, American, Private Schools & Nurseries",
+      "headline": "Manage or monitor every student ride — with your own fleet or no fleet at all.",
+      "description": "Give your operations team a unified dashboard and scoped Live Radar across internal buses (Fleet) or associated external vehicles (Link) to serve parents effortlessly.",
+      "cta": "Explore Institution Solutions & Request a Demo",
+      "pills": [
+        "Fleet • With Internal Fleet",
+        "Link • No Fleet Required",
+        "Scoped Live Radar"
+      ]
+    },
+    "hero": {
+      "eyebrow": "Abonne B2B • Schools & Nurseries",
+      "headline": "Visibility across all transportation associated with your institution.",
+      "subheadline": "We provide an operations and monitoring dashboard that helps schools and nurseries serve their parents — not just track owned buses. Fleet ownership is never required, and associated external vehicles can be monitored safely alongside your own fleet.",
+      "primaryCta": "Request a Dashboard Demo",
+      "secondaryCta": "Explore Interactive Live Radar",
+      "highlights": [
+        "No fleet ownership required",
+        "Permitted-scope Live Radar only",
+        "Manual review for student line assignment",
+        "Built for International, American & Private Schools & Nurseries"
+      ]
+    },
+    "radar": {
+      "eyebrow": "Interactive Operations Preview",
+      "headline": "Switch between Fleet & Link on the Live Radar",
+      "subheadline": "See how school and nursery administrators gain instant clarity over owned buses and associated external vehicles strictly within their permitted institutional scope.",
+      "fleetTab": "Fleet • With a Fleet",
+      "linkTab": "Link • No Fleet Needed",
+      "fleetSummary": "Manage internal vehicles, drivers, supervisors, lines, and child assignments — while monitoring associated external vehicles alongside your fleet without managing external driver resources.",
+      "linkSummary": "Monitor linked children, associated external drivers, vehicles, and trips in one place — delivering high-value visibility to parents without buying buses or managing fleet operations.",
+      "scopeBadge": "Permitted Institution Scope Only",
+      "internalBadge": "Internal Fleet Vehicle",
+      "externalBadge": "Associated External (Monitor Only)",
+      "campusLabel": "School Campus",
+      "metrics": {
+        "vehiclesLabel": "Active Vehicles in Scope",
+        "studentsLabel": "Linked Students",
+        "tripsLabel": "Live Trips Now"
+      },
+      "queueTitle": "Parent Linking Queue (Manual Review • No Auto-Assign)",
+      "queueStudent": "Student: Layla Karim — KG2",
+      "queueParent": "Family link request • New Cairo Route",
+      "approveBtn": "Approve & Assign Line",
+      "approvedBtn": "Approved & Assigned to Route B2 ✓",
+      "noAutoAssignNote": "Zero automatic assignment: administrators review parent requests and assign approved children to lines only when needed.",
+      "linkEmptyQueueNote": "Under Link: parents link their child's external trip to your institution directly, surfacing live status immediately with zero line-dispatch overhead.",
+      "vehicles": [
+        {
+          "id": "int-1",
+          "type": "internal",
+          "code": "Maadi Line A1",
+          "driver": "Driver: Youssef Ali • Supervisor: Mona S.",
+          "eta": "3 mins to gate",
+          "students": "14 students"
+        },
+        {
+          "id": "int-2",
+          "type": "internal",
+          "code": "New Cairo Line B2",
+          "driver": "Driver: Mahmoud H. • Supervisor: Salma A.",
+          "eta": "7 mins to gate",
+          "students": "18 students"
+        },
+        {
+          "id": "ext-1",
+          "type": "external",
+          "code": "Associated External #204",
+          "driver": "Parent-selected external driver",
+          "eta": "5 mins to gate",
+          "students": "3 linked students"
+        },
+        {
+          "id": "ext-2",
+          "type": "external",
+          "code": "Associated External #318",
+          "driver": "Private family ride linked to school",
+          "eta": "9 mins to gate",
+          "students": "2 linked students"
+        }
+      ]
+    },
+    "plans": {
+      "eyebrow": "Two Models Built for Real Operations",
+      "headline": "Choose the plan tailored to your institution",
+      "fleet": {
+        "badge": "Fleet • Institutions with a Fleet",
+        "title": "Run your internal fleet & monitor external rides side by side",
+        "subtitle": "Built for International, American, private schools & nurseries operating their own buses while also welcoming students arriving via external drivers.",
+        "bullets": [
+          "Manage internal vehicles, drivers, supervisors, transit lines, child assignments, and trips.",
+          "Monitor associated external vehicles right alongside your internal fleet.",
+          "Clear operational boundary: observe external trips without managing external drivers' resources."
+        ],
+        "cta": "Request a Fleet Demo"
+      },
+      "link": {
+        "badge": "Link • Institutions without a Fleet",
+        "title": "Deliver digital parent trust without owning a single bus",
+        "subtitle": "Ideal for mid-range and high-end nurseries or schools without an internal fleet that want full gate clarity and modern parent confidence.",
+        "bullets": [
+          "Monitor linked children, associated external drivers, vehicles, and active trips.",
+          "Offer genuine digital safety value to parents without buying buses or building a fleet.",
+          "Avoid external driver HR or operational management while elevating coordination."
+        ],
+        "cta": "Request a Link Demo"
+      }
+    },
+    "uniqueness": {
+      "eyebrow": "Architectural & Tech Uniqueness",
+      "headline": "Why Abonne stands apart for schools and nurseries",
+      "subheadline": "Engineered around institutional privacy boundaries, mixed-fleet reality, and effortless family onboarding.",
+      "items": [
+        {
+          "title": "No Fleet Ownership Required",
+          "description": "Unlike rigid fleet trackers, Abonne unlocks full monitoring through Link even if your institution owns zero vehicles — or unifies both worlds under Fleet."
+        },
+        {
+          "title": "Unified Operations Dashboard",
+          "description": "Live visibility across linked parents, students, real-time trip statuses, and authorized drivers and vehicles from one calm command view."
+        },
+        {
+          "title": "Permitted-Scope Live Radar",
+          "description": "Real-time map strictly scoped to authorized vehicles serving your linked children (plus your internal fleet under Fleet), protecting every party's privacy."
+        },
+        {
+          "title": "Controlled Manual Linking",
+          "description": "Parents initiate institution & child selection smoothly; under Fleet, administrators review requests and assign approved children to lines without blind auto-assignment."
+        }
+      ]
+    },
+    "whyMatters": {
+      "eyebrow": "Shared Value for Campus & Home",
+      "headline": "Why does this matter to institutions and families?",
+      "forInstitutions": {
+        "title": "Value for Institutions",
+        "points": [
+          "Greater visibility into every transportation journey associated with your students.",
+          "Smoother gate coordination with families and fewer frantic morning office calls.",
+          "A modern digital safety service that strengthens parent trust — whether fleet or external."
+        ]
+      },
+      "forFamilies": {
+        "title": "Value for Families",
+        "points": [
+          "Confidence knowing both their institution and Abonne monitor the trip together.",
+          "Full freedom for parents to choose the transportation option that fits their family.",
+          "Transparent live updates and verified arrivals at campus gates."
+        ]
+      }
+    },
+    "demo": {
+      "eyebrow": "Partner with Abonne",
+      "headline": "Request a Dashboard Demo for Your Institution",
+      "subheadline": "Share your institution name, mobile/WhatsApp number, and preferred model — our B2B team will arrange a live walkthrough.",
+      "institutionLabel": "School or Nursery Name",
+      "institutionPlaceholder": "e.g. Nile International School / Little Sprouts Nursery",
+      "phoneLabel": "Mobile / WhatsApp Number",
+      "phonePlaceholder": "e.g. 01012345678 or +2010...",
+      "planLabel": "Preferred Plan",
+      "planFleet": "Fleet (We operate buses)",
+      "planLink": "Link (No fleet)",
+      "submitButton": "Request Live Demo",
+      "submitting": "Submitting request...",
+      "successTitle": "Demo request received!",
+      "successBody": "Thank you for contacting Abonne. Our institutional partnerships team will reach out shortly on WhatsApp/phone to schedule your live dashboard demo.",
+      "errorGeneric": "Please check your institution name and phone number, then try again.",
+      "invalidInstitution": "Please enter your school or nursery name.",
+      "invalidPhone": "Please enter a valid mobile or WhatsApp number."
+    }
   }
 }
 

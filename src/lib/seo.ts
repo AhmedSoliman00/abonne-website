@@ -39,7 +39,7 @@ export async function buildPageMetadata({
   noIndex = false,
 }: {
   locale: AppLocale;
-  path?: '' | '/download' | '/privacy' | '/terms';
+  path?: '' | '/institutions' | '/download' | '/privacy' | '/terms';
   title?: string;
   description?: string;
   noIndex?: boolean;

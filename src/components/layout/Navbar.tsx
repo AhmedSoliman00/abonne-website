@@ -6,9 +6,10 @@ import { Globe } from 'lucide-react';
 
 interface NavbarProps {
   locale: 'ar' | 'en';
+  currentPath?: '/' | '/institutions';
 }
 
-export async function Navbar({ locale }: NavbarProps) {
+export async function Navbar({ locale, currentPath = '/' }: NavbarProps) {
   const t = await getTranslations({ locale, namespace: 'nav' });
   const targetLocale = locale === 'ar' ? 'en' : 'ar';
 
@@ -37,25 +38,49 @@ export async function Navbar({ locale }: NavbarProps) {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-7 text-sm font-semibold text-[#2c4059]/80 md:flex"
+          className="hidden items-center gap-6 text-sm font-semibold text-[#2c4059]/80 md:flex"
         >
-          <a href="#problem" className="transition hover:text-[#FB6602]">
+          <Link href="/#problem" className="transition hover:text-[#FB6602]">
             {t('problem')}
-          </a>
-          <a href="#how-it-works" className="transition hover:text-[#FB6602]">
+          </Link>
+          <Link
+            href="/#how-it-works"
+            className="transition hover:text-[#FB6602]"
+          >
             {t('howItWorks')}
-          </a>
-          <a href="#benefits" className="transition hover:text-[#FB6602]">
+          </Link>
+          <Link href="/#benefits" className="transition hover:text-[#FB6602]">
             {t('benefits')}
-          </a>
-          <a href="#lead-guide" className="transition hover:text-[#FB6602]">
+          </Link>
+          <Link href="/#lead-guide" className="transition hover:text-[#FB6602]">
             {t('guide')}
-          </a>
+          </Link>
+          <Link
+            href="/institutions"
+            className={`rounded-full px-3 py-1 font-extrabold transition ${
+              currentPath === '/institutions'
+                ? 'bg-[#051D3F] text-white'
+                : 'text-[#051D3F] hover:bg-[#051D3F]/8 hover:text-[#FB6602]'
+            }`}
+          >
+            {t('institutions')}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
           <Link
-            href="/"
+            href="/institutions"
+            className={`inline-flex items-center rounded-full border px-2.5 py-1.5 text-[11px] font-extrabold transition md:hidden ${
+              currentPath === '/institutions'
+                ? 'border-[#051D3F] bg-[#051D3F] text-white'
+                : 'border-[#051D3F]/20 bg-white text-[#051D3F] hover:border-[#FB6602]/50 hover:text-[#FB6602]'
+            }`}
+          >
+            {t('institutions')}
+          </Link>
+
+          <Link
+            href={currentPath}
             locale={targetLocale}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#2c4059]/15 bg-white px-3 py-1.5 text-xs font-bold text-[#2c4059] transition hover:border-[#FB6602]/40 hover:text-[#FB6602]"
           >
