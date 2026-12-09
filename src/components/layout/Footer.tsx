@@ -15,7 +15,7 @@ export async function Footer({ locale }: FooterProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="space-y-4 md:col-span-1">
-            <div className="inline-flex items-center gap-3">
+            <div dir="ltr" className="inline-flex items-center gap-3">
               <div className="overflow-hidden rounded-2xl border border-white/15 shadow-md">
                 <Image
                   src="/brand/ab-logo-orange.jpg"

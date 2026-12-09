@@ -35,7 +35,6 @@ interface StoryExperienceProps {
   locale: string;
   chapterLabels: Record<StoryChapterId, string>;
   fallbackLabel: string;
-  variant?: 'v1' | 'v2';
   telemetryCopy?: StoryTelemetryCopy;
   children: ReactNode;
 }
@@ -60,7 +59,6 @@ export function StoryExperience({
   locale,
   chapterLabels,
   fallbackLabel,
-  variant = 'v1',
   telemetryCopy,
   children,
 }: StoryExperienceProps) {
@@ -136,8 +134,6 @@ export function StoryExperience({
   }, [locale]);
 
   const activeIndex = CHAPTER_ORDER.indexOf(activeChapter);
-  const isV2 = variant === 'v2';
-  const isRtl = locale === 'ar';
   const isLit = activeChapter !== 'problem';
 
   return (
@@ -151,46 +147,14 @@ export function StoryExperience({
           fallbackLabel={fallbackLabel}
         />
 
-        {/* Contrast scrim: v1 uniform soft veil, v2 directional reading-edge scrim so bus stage stays clear */}
-        {isV2 ? (
-          <>
-            <div
-              className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
-                isRtl
-                  ? 'lg:bg-gradient-to-l lg:from-[#fcfaf8]/70 lg:via-[#fcfaf8]/20 lg:to-transparent'
-                  : 'lg:bg-gradient-to-r lg:from-[#fcfaf8]/70 lg:via-[#fcfaf8]/20 lg:to-transparent'
-              } ${
-                activeChapter === 'problem'
-                  ? 'bg-gradient-to-b from-slate-900/20 via-transparent to-slate-900/25'
-                  : 'bg-gradient-to-b from-[#fcfaf8]/25 via-transparent to-[#fcfaf8]/35'
-              }`}
-            />
-
-            {/* Golden light-reveal rim glow when sunlight illuminates the orange bus */}
-            <div
-              aria-hidden="true"
-              className={`pointer-events-none absolute inset-x-0 top-0 h-56 transition-opacity duration-700 ${
-                activeChapter === 'turning'
-                  ? 'opacity-100'
-                  : isLit
-                    ? 'opacity-55'
-                    : 'opacity-0'
-              }`}
-              style={{
-                background:
-                  'radial-gradient(ellipse 75% 90% at 50% 0%, rgba(239, 123, 62, 0.28), rgba(253, 229, 203, 0.14) 55%, transparent 80%)',
-              }}
-            />
-          </>
-        ) : (
-          <div
-            className={`pointer-events-none absolute inset-0 transition-colors duration-700 ${
-              activeChapter === 'problem'
-                ? 'bg-gradient-to-b from-slate-900/12 via-transparent to-slate-900/15'
-                : 'bg-gradient-to-b from-[#fcfaf8]/10 via-transparent to-[#fcfaf8]/20'
-            }`}
-          />
-        )}
+        {/* Soft contrast veil */}
+        <div
+          className={`pointer-events-none absolute inset-0 transition-colors duration-700 ${
+            activeChapter === 'problem'
+              ? 'bg-gradient-to-b from-slate-900/12 via-transparent to-slate-900/15'
+              : 'bg-gradient-to-b from-[#fcfaf8]/10 via-transparent to-[#fcfaf8]/20'
+          }`}
+        />
 
         {/* Top mist feather matching Hero bottom so transition into 3D Bus is seamless */}
         <div

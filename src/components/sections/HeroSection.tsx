@@ -23,14 +23,6 @@ export async function HeroSection({ locale }: HeroSectionProps) {
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Copy Column (Grunt Test clarity in < 5 seconds) */}
         <div className="space-y-6 lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FB6602]/25 bg-[#FB6602]/10 px-3.5 py-1.5 text-xs font-bold text-[#c25319]">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FB6602] opacity-75" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#FB6602]" />
-            </span>
-            <span>{t('badge')}</span>
-          </div>
-
           <h1 className="text-3xl font-black leading-[1.2] tracking-tight text-[#2c4059] sm:text-5xl lg:text-[3.1rem]">
             {t('headline')}
           </h1>

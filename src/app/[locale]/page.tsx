@@ -61,9 +61,7 @@ export default async function HomePage({
   const testimonialsMsg = messages.testimonials as {
     items: Array<{ quote: string; author: string; role: string; tag: string }>;
   };
-  const v2Msg = messages.v2 as {
-    telemetry: StoryTelemetryCopy;
-  };
+  const telemetryMsg = messages.telemetry as StoryTelemetryCopy;
 
   const numberLocale = locale === 'ar' ? 'ar-EG' : 'en-US';
   const reviewsFormatted = SOCIAL_PROOF_PLACEHOLDERS.reviewsCount.toLocaleString(
@@ -81,7 +79,7 @@ export default async function HomePage({
         {/* 2 -> 5. Scroll-driven 3D Bus Journey */}
         <StoryExperience
           locale={locale}
-          telemetryCopy={v2Msg.telemetry}
+          telemetryCopy={telemetryMsg}
           chapterLabels={{
             problem: tHud('chapters.problem'),
             turning: tHud('chapters.turning'),
@@ -119,6 +117,10 @@ export default async function HomePage({
             headline={tAppJourney('headline')}
             subheadline={tAppJourney('subheadline')}
             ctaLabel={tAppJourney('cta')}
+            schoolLabel={tAppJourney('schoolLabel')}
+            arrivalNow={tAppJourney('arrivalNow')}
+            arrivalTitle={tAppJourney('arrivalTitle')}
+            arrivalSubtitle={tAppJourney('arrivalSubtitle')}
             steps={appJourneyMsg.steps}
           />
 

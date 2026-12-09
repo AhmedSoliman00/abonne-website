@@ -13,7 +13,6 @@
     "switchLocale": "عربي"
   },
   "hero": {
-    "badge": "Live & Secure School & Club Bus Tracking",
     "headline": "Stop waiting on the curb. Know the exact minute the bus arrives.",
     "subheadline": "Abonne connects you directly to your child's school or club bus — live tracking, smart arrival alerts, and instant safe-entry confirmation.",
     "primaryCta": "Download Abonne Free",
@@ -102,6 +101,10 @@
     "headline": "How to subscribe your child in 4 simple steps",
     "subheadline": "From adding your child's profile to live GPS tracking — every step is effortless right from your phone.",
     "cta": "Download Abonne & Register Today",
+    "schoolLabel": "School Gate",
+    "arrivalNow": "Just now",
+    "arrivalTitle": "Your child arrived safely at school ✓",
+    "arrivalSubtitle": "School Gate • Safe check-in confirmed",
     "steps": [
       {
         "number": "01",
@@ -303,204 +306,17 @@
       }
     ]
   },
-  "v2": {
-    "heroPills": [
-      "Live second-by-second GPS",
-      "5-minute arrival alert",
-      "Instant gate check-in"
-    ],
-    "problemTakeaways": [
-      "Waiting in the dark",
-      "Unexplained delays",
-      "Distracting the driver",
-      "All-morning worry"
-    ],
-    "lightReveal": {
-      "eyebrow": "The Turning Point • Everything Clears",
-      "headline": "Suddenly, the fog lifts — and your child's bus comes right into view.",
-      "body": "Without a single phone call — watch the bus move live along its route, see the exact arrival countdown, and get instant confirmation that your child boarded and arrived safely.",
-      "chips": [
-        "Zero guesswork",
-        "Live bus beacon",
-        "Safer for driver & kids"
-      ]
-    },
-    "telemetry": {
-      "problemBadge": "No live visibility",
-      "problemDetail": "Waiting without route or ETA updates",
-      "liveBadge": "Live GPS Active",
-      "turningEta": "5 mins away",
-      "turningDistance": "1.2 km from home",
-      "turningStatus": "Child boarded safely ✓",
-      "guideStatus": "Verified school & club route",
-      "planStatus": "3 steps • Ready in 1 minute",
-      "successEta": "Arrived at home stop",
-      "successStatus": "Safe arrival confirmed ✓"
-    },
-    "planTakeaways": [
-      "What it means: Account ready in under 60 seconds.",
-      "What it means: Strictly scoped to your child's verified bus.",
-      "What it means: Every departure, approach, and check-in reaches you automatically."
-    ],
-    "successTakeaways": [
-      "Save 15–25 minutes of curb waiting every single day.",
-      "Stay completely informed without ever dialing the driver.",
-      "Keep your workday focused with real peace of mind."
-    ]
-  },
-  "v4": {
-    "sceneCaptions": {
-      "problem": "Bus stalled in the fog with no live signal — waiting on the curb without answers.",
-      "turning": "The fog clears and Abonne's orange beacon lights up — the bus is live in view.",
-      "guide": "Cruising safely along a verified, monitored route between home and school.",
-      "plan": "Passing 3 clear route arches aligned with your 3 steps: sign up, link, and track.",
-      "success": "Safely arrived at the home stop — calm mornings and complete peace of mind."
-    }
-  },
-  "v5": {
-    "nav": {
-      "features": "Features",
-      "steps": "How It Works",
-      "safety": "Safety",
-      "faq": "FAQ",
-      "cta": "Get the App",
-      "switchLocale": "عربي"
-    },
-    "hero": {
-      "badge": "Smart School & Club Transit Platform",
-      "headline": "Every school & club ride, live in one smart app.",
-      "subheadline": "Watch the bus move live on the map, receive smart 5-minute arrival alerts, and confirm the moment your child steps safely inside school or club gates.",
-      "primaryCta": "Download Free",
-      "secondaryCta": "Explore Features",
-      "trustNote": "Built for verified schools & clubs • Available on iOS & Android",
-      "previewHeader": "Live Tracking • Morning Route",
-      "previewEta": "Arriving in 4 mins",
-      "previewStop": "Home Stop • 1.1 km"
-    },
-    "metrics": {
-      "schoolsLabel": "Partner schools & clubs",
-      "tripsLabel": "Safe rides every day",
-      "ratingLabel": "Parent app rating",
-      "uptimeValue": "99.9%",
-      "uptimeLabel": "Real-time route updates"
-    },
-    "features": {
-      "eyebrow": "Product Features",
-      "headline": "Built to give parents effortless clarity on every trip",
-      "subheadline": "Clean, dependable tools that keep your entire family informed without guesswork or anxious phone calls.",
-      "items": [
-        {
-          "title": "Real-Time GPS Map",
-          "description": "Follow the bus route, movement, and live stop progress second by second."
-        },
-        {
-          "title": "5-Minute Arrival Alerts",
-          "description": "Automatic push notifications before the bus reaches your pickup point."
-        },
-        {
-          "title": "Boarding & Gate Check-In",
-          "description": "Instant confirmation when your child boards and checks in at the gate."
-        },
-        {
-          "title": "Shared Family Access",
-          "description": "Both parents and authorized guardians can track the same ride together."
-        },
-        {
-          "title": "Zero Driver Distraction",
-          "description": "Eliminates mid-route status calls so drivers keep full focus on the road."
-        },
-        {
-          "title": "End-to-End Encrypted Access",
-          "description": "Route visibility is strictly locked to parents verified by school codes."
-        }
-      ]
-    },
-    "steps": {
-      "eyebrow": "How Abonne Works",
-      "headline": "Up and running in 3 quick steps",
-      "items": [
-        {
-          "number": "01",
-          "title": "Download & sign up",
-          "description": "Create your parent account with your phone number in under a minute."
-        },
-        {
-          "number": "02",
-          "title": "Enter your child's code",
-          "description": "Link directly to their verified school or club bus route."
-        },
-        {
-          "number": "03",
-          "title": "Track every ride live",
-          "description": "Get automatic departure, approach, and safe-arrival notifications."
-        }
-      ]
-    },
-    "safety": {
-      "eyebrow": "Safety & Privacy First",
-      "headline": "Verified alerts that protect child privacy and deliver certainty",
-      "description": "We pair real-time telemetry with strict school-verified access controls so every update reaches only authorized family members.",
-      "bullets": [
-        "Strictly scoped via institution-issued student subscription codes",
-        "Instant alerts for boarding, 5-minute approach, and gate arrival",
-        "Bus location visible exclusively during active scheduled trips",
-        "Encrypted data transmission and official communication channels"
-      ],
-      "feedTitle": "Live Notification Feed",
-      "feedItems": [
-        {
-          "time": "7:08 AM",
-          "title": "Child boarded ✓",
-          "detail": "Checked in on Maadi Route Bus #4"
-        },
-        {
-          "time": "7:32 AM",
-          "title": "Bus is 5 mins away",
-          "detail": "Approaching your designated stop now"
-        },
-        {
-          "time": "7:37 AM",
-          "title": "Arrived safely at school gate ✓",
-          "detail": "Safe drop-off confirmed at campus entrance"
-        }
-      ],
-      "imageAlt": "Happy Egyptian mother hugging her two children safely back home"
-    },
-    "reviews": {
-      "eyebrow": "Parent Reviews",
-      "headline": "Calmer mornings for families every day"
-    },
-    "faq": {
-      "eyebrow": "Frequently Asked Questions",
-      "headline": "Clear answers to common parent questions",
-      "items": [
-        {
-          "q": "Is Abonne free for parents to download?",
-          "a": "Yes. Downloading and tracking rides on Abonne is free for parents enrolled through participating schools and clubs."
-        },
-        {
-          "q": "How do I connect my account to my child's bus?",
-          "a": "After signing up with your phone number, enter the subscription code provided by your school or club to link automatically."
-        },
-        {
-          "q": "Can both parents track the same bus trip?",
-          "a": "Yes. Both parents and authorized family members linked to the student receive synchronized live tracking and alerts."
-        },
-        {
-          "q": "What if my child's school doesn't use Abonne yet?",
-          "a": "Include their school or club name in our free Safety Guide form below and our team will reach out to help onboard them."
-        },
-        {
-          "q": "How is child location privacy protected?",
-          "a": "Location data is encrypted and strictly restricted to parents authorized for that specific bus trip during active route hours only."
-        }
-      ]
-    },
-    "closing": {
-      "headline": "Ready for effortless, worry-free school rides?",
-      "subheadline": "Download Abonne today and keep every trip between home, school, and the club effortlessly in sight.",
-      "cta": "Download Free"
-    }
+  "telemetry": {
+    "problemBadge": "No live visibility",
+    "problemDetail": "Waiting without route or ETA updates",
+    "liveBadge": "Live GPS Active",
+    "turningEta": "5 mins away",
+    "turningDistance": "1.2 km from home",
+    "turningStatus": "Child boarded safely ✓",
+    "guideStatus": "Verified school & club route",
+    "planStatus": "3 steps • Ready in 1 minute",
+    "successEta": "Arrived at home stop",
+    "successStatus": "Safe arrival confirmed ✓"
   }
 }
 
