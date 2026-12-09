@@ -11,7 +11,10 @@ import {
   type ProblemTimelineItem,
 } from '@/components/sections/ProblemSection';
 import { GuideSection } from '@/components/sections/GuideSection';
-import { PlanSection } from '@/components/sections/PlanSection';
+import {
+  AppJourneySection,
+  type AppJourneyStep,
+} from '@/components/sections/AppJourneySection';
 import { SuccessSection } from '@/components/sections/SuccessSection';
 import { LeadMagnetSection } from '@/components/sections/LeadMagnetSection';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
@@ -27,11 +30,11 @@ export default async function HomePage({
   const locale: 'ar' | 'en' = rawLocale === 'en' ? 'en' : 'ar';
   setRequestLocale(locale);
 
-  const [tProblem, tGuide, tPlan, tSuccess, tLead, tTestimonials, tClosing, tHud] =
+  const [tProblem, tGuide, tAppJourney, tSuccess, tLead, tTestimonials, tClosing, tHud] =
     await Promise.all([
       getTranslations({ locale, namespace: 'problem' }),
       getTranslations({ locale, namespace: 'guide' }),
-      getTranslations({ locale, namespace: 'plan' }),
+      getTranslations({ locale, namespace: 'appJourney' }),
       getTranslations({ locale, namespace: 'success' }),
       getTranslations({ locale, namespace: 'leadMagnet' }),
       getTranslations({ locale, namespace: 'testimonials' }),
@@ -49,13 +52,8 @@ export default async function HomePage({
       body: string;
     };
   };
-  const planMsg = messages.plan as {
-    steps: Array<{
-      number: string;
-      title: string;
-      description: string;
-      stopLabel: string;
-    }>;
+  const appJourneyMsg = messages.appJourney as {
+    steps: AppJourneyStep[];
   };
   const successMsg = messages.success as {
     cards: Array<{ title: string; description: string }>;
@@ -115,12 +113,13 @@ export default async function HomePage({
             partnersHeading={tGuide('partnersHeading')}
           />
 
-          <PlanSection
+          <AppJourneySection
             locale={locale}
-            eyebrow={tPlan('eyebrow')}
-            headline={tPlan('headline')}
-            steps={planMsg.steps}
-            ctaLabel={tPlan('cta')}
+            eyebrow={tAppJourney('eyebrow')}
+            headline={tAppJourney('headline')}
+            subheadline={tAppJourney('subheadline')}
+            ctaLabel={tAppJourney('cta')}
+            steps={appJourneyMsg.steps}
           />
 
           <SuccessSection

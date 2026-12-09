@@ -192,6 +192,14 @@ export function StoryExperience({
           />
         )}
 
+        {/* Top mist feather matching Hero bottom so transition into 3D Bus is seamless */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#cbd5e1] via-[#cbd5e1]/50 to-transparent transition-opacity duration-700 ${
+            activeChapter === 'problem' ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+
         {/* Live Bus Telemetry HUD (snaps alive when light reveals the bus) */}
         {telemetryCopy && (
           <div className="pointer-events-none absolute inset-x-4 top-20 z-20 flex justify-center lg:inset-x-8 lg:top-24 lg:justify-end">

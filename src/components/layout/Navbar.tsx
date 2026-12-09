@@ -39,16 +39,16 @@ export async function Navbar({ locale, currentPath = '/' }: NavbarProps) {
           aria-label="Primary"
           className="hidden items-center gap-7 text-sm font-semibold text-[#2c4059]/80 md:flex"
         >
-          <a href="#problem" className="transition hover:text-[#ef7b3e]">
+          <a href="#problem" className="transition hover:text-[#FB6602]">
             {t('problem')}
           </a>
-          <a href="#how-it-works" className="transition hover:text-[#ef7b3e]">
+          <a href="#how-it-works" className="transition hover:text-[#FB6602]">
             {t('howItWorks')}
           </a>
-          <a href="#benefits" className="transition hover:text-[#ef7b3e]">
+          <a href="#benefits" className="transition hover:text-[#FB6602]">
             {t('benefits')}
           </a>
-          <a href="#lead-guide" className="transition hover:text-[#ef7b3e]">
+          <a href="#lead-guide" className="transition hover:text-[#FB6602]">
             {t('guide')}
           </a>
         </nav>
@@ -114,7 +114,7 @@ export async function Navbar({ locale, currentPath = '/' }: NavbarProps) {
           <Link
             href={currentPath}
             locale={targetLocale}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#2c4059]/15 bg-white px-3 py-1.5 text-xs font-bold text-[#2c4059] transition hover:border-[#ef7b3e]/40 hover:text-[#ef7b3e]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#2c4059]/15 bg-white px-3 py-1.5 text-xs font-bold text-[#2c4059] transition hover:border-[#FB6602]/40 hover:text-[#FB6602]"
           >
             <Globe className="h-3.5 w-3.5" />
             <span>{t('switchLocale')}</span>
@@ -125,7 +125,7 @@ export async function Navbar({ locale, currentPath = '/' }: NavbarProps) {
             location="navbar"
             label={t('cta')}
             locale={locale}
-            className="inline-flex items-center justify-center rounded-full bg-[#ef7b3e] px-4 py-2 text-xs font-bold text-white shadow-sm shadow-[#ef7b3e]/25 transition hover:bg-[#dc682c] sm:px-5 sm:text-sm"
+            className="inline-flex items-center justify-center rounded-full bg-[#FB6602] px-4 py-2 text-xs font-bold text-white shadow-sm shadow-[#FB6602]/30 transition hover:bg-[#e25b00] sm:px-5 sm:text-sm"
           >
             {t('cta')}
           </TrackedCtaLink>

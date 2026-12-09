@@ -97,6 +97,62 @@
     ],
     "cta": "Download Abonne & Register Today"
   },
+  "appJourney": {
+    "eyebrow": "Inside the App",
+    "headline": "How to subscribe your child in 4 simple steps",
+    "subheadline": "From adding your child's profile to live GPS tracking — every step is effortless right from your phone.",
+    "cta": "Download Abonne & Register Today",
+    "steps": [
+      {
+        "number": "01",
+        "tag": "Step 01 • Child Profile",
+        "title": "Add your child's details in seconds",
+        "description": "Enter your child's name and age once so every ride is smoothly coordinated and secured with their driver.",
+        "highlights": [
+          "Dedicated profile per child under your family account",
+          "Easily add multiple children from one dashboard"
+        ],
+        "image": "/images/app-mocks/step-1-add-child.png",
+        "imageAlt": "Add child profile screen in the Abonne app"
+      },
+      {
+        "number": "02",
+        "tag": "Step 02 • Ride Request",
+        "title": "Customize route, schedule & start date",
+        "description": "Choose private or shared rides, round-trip or one-way, pickup times, and monthly school days with full flexibility.",
+        "highlights": [
+          "Flexible private or shared ride options",
+          "Pick exact pickup times and monthly start date"
+        ],
+        "image": "/images/app-mocks/step-2-create-request.png",
+        "imageAlt": "Create subscription request screen in the Abonne app"
+      },
+      {
+        "number": "03",
+        "tag": "Step 03 • Confirm Offer",
+        "title": "Review the driver's offer & subscribe",
+        "description": "Receive offers from verified drivers, review the clear monthly price upfront, and confirm your subscription in one tap.",
+        "highlights": [
+          "Clear monthly pricing with zero hidden fees",
+          "One-tap subscription approval with your chosen driver"
+        ],
+        "image": "/images/app-mocks/step-3-accept-offer.png",
+        "imageAlt": "Accept driver offer modal in the Abonne app"
+      },
+      {
+        "number": "04",
+        "tag": "Step 04 • Live Peace of Mind",
+        "title": "Track every ride live from Home",
+        "description": "See the moment the trip starts, check the exact arrival countdown, and tap Live Track anytime for instant peace of mind.",
+        "highlights": [
+          "Live trip status & minute-by-minute ETA",
+          "Manage today's rides and subscriptions in one view"
+        ],
+        "image": "/images/app-mocks/step-4-live-track.png",
+        "imageAlt": "Abonne home screen showing active trip and live tracking button"
+      }
+    ]
+  },
   "success": {
     "eyebrow": "Life with Abonne",
     "headline": "How does Abonne transform your day?",
@@ -168,7 +224,7 @@
     "imageAlt": "Happy Egyptian family waving at their home entrance with the orange Abonne bus on a sunny street"
   },
   "footer": {
-    "tagline": "Peace of Mind, Every Ride.",
+    "tagline": "With you, every step of the way.",
     "productHeading": "Product",
     "legalHeading": "Legal & Privacy",
     "schoolsHeading": "For Institutions",

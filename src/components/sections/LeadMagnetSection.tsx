@@ -188,7 +188,7 @@ export function LeadMagnetSection({ locale, copy }: LeadMagnetSectionProps) {
               <button
                 type="submit"
                 disabled={isPending}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#ef7b3e] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#ef7b3e]/25 transition hover:bg-[#dc682c] disabled:opacity-65 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FB6602] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#FB6602]/25 transition hover:bg-[#e25b00] disabled:opacity-65 sm:w-auto"
               >
                 {isPending ? (
                   <>

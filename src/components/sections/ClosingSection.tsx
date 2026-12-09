@@ -33,7 +33,7 @@ export function ClosingSection({
               location="closing_banner"
               label={ctaLabel}
               locale={locale}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ef7b3e] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-[#ef7b3e]/30 transition hover:-translate-y-0.5 hover:bg-[#dc682c]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FB6602] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-[#FB6602]/30 transition hover:-translate-y-0.5 hover:bg-[#e25b00]"
             >
               <Download className="h-5 w-5" />
               <span>{ctaLabel}</span>

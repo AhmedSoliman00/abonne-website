@@ -15,20 +15,25 @@ export async function Footer({ locale }: FooterProps) {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="space-y-4 md:col-span-1">
-            <div className="inline-flex rounded-2xl bg-white px-3.5 py-2">
-              <Image
-                src="/brand/abonne_logo.svg"
-                alt="Abonne"
-                width={118}
-                height={44}
-                className="h-8 w-auto object-contain"
-              />
+            <div className="inline-flex items-center gap-3">
+              <div className="overflow-hidden rounded-2xl border border-white/15 shadow-md">
+                <Image
+                  src="/brand/ab-logo-orange.jpg"
+                  alt="Abonne"
+                  width={52}
+                  height={52}
+                  className="h-12 w-12 object-cover"
+                />
+              </div>
+              <span className="text-xl font-black tracking-tight text-white">
+                Abonne
+              </span>
             </div>
-            <p className="text-sm text-white/75">{t('tagline')}</p>
+            <p className="text-base font-bold text-white/90">{t('tagline')}</p>
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ef7b3e]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FB6602]">
               {t('productHeading')}
             </h3>
             <ul className="space-y-2 text-sm text-white/80">

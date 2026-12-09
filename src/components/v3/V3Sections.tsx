@@ -502,10 +502,10 @@ export function FooterV3({
         <div className="grid gap-10 md:grid-cols-4">
           <div className="space-y-4 md:col-span-1">
             <div className="inline-flex items-center gap-3">
-              <div className="overflow-hidden rounded-2xl border border-white/15">
+              <div className="overflow-hidden rounded-2xl border border-white/15 shadow-md">
                 <Image
-                  src="/brand/ab-logo-navy-go.jpg"
-                  alt="Abonne Go"
+                  src="/brand/ab-logo-orange.jpg"
+                  alt="Abonne"
                   width={52}
                   height={52}
                   className="h-12 w-12 object-cover"
@@ -513,7 +513,7 @@ export function FooterV3({
               </div>
               <span className="text-xl font-black text-white">Abonne</span>
             </div>
-            <p className="text-sm text-white/75">{copy.tagline}</p>
+            <p className="text-base font-bold text-white/90">{copy.tagline}</p>
           </div>
 
           <div className="space-y-3">
