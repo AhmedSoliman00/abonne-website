@@ -8,6 +8,7 @@ import * as THREE from 'three';
 interface BusSceneProps {
   progressRef: MutableRefObject<number>;
   isActive?: boolean;
+  onReady?: () => void;
   onContextLost?: () => void;
 }
 
@@ -488,6 +489,7 @@ function BusAndWorld({ progressRef }: { progressRef: MutableRefObject<number> })
 export default function BusScene({
   progressRef,
   isActive = true,
+  onReady,
   onContextLost,
 }: BusSceneProps) {
   const [isMobileViewport] = useState(
@@ -507,6 +509,7 @@ export default function BusScene({
         alpha: false,
       }}
       onCreated={({ gl }) => {
+        requestAnimationFrame(() => onReady?.());
         gl.domElement.addEventListener(
           'webglcontextlost',
           (e) => {

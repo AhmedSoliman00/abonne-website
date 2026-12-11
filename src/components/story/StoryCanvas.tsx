@@ -19,10 +19,10 @@ const LazyBusScene = dynamic(() => import('./BusScene'), {
 });
 
 class WebGLErrorBoundary extends Component<
-  { fallback: ReactNode; children: ReactNode },
+  { onError?: () => void; children: ReactNode },
   { hasError: boolean }
 > {
-  constructor(props: { fallback: ReactNode; children: ReactNode }) {
+  constructor(props: { onError?: () => void; children: ReactNode }) {
     super(props);
     this.state = { hasError: false };
   }
@@ -31,9 +31,13 @@ class WebGLErrorBoundary extends Component<
     return { hasError: true };
   }
 
+  componentDidCatch() {
+    this.props.onError?.();
+  }
+
   render() {
     if (this.state.hasError) {
-      return this.props.fallback;
+      return null;
     }
     return this.props.children;
   }
@@ -54,8 +58,7 @@ export function StoryCanvas({
 }: StoryCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [tier, setTier] = useState<ExperienceTier>('fallback');
-  const [hasScrolled, setHasScrolled] = useState(false);
-  const [shouldMount3d, setShouldMount3d] = useState(false);
+  const [isReady3d, setIsReady3d] = useState(false);
   const [isInView, setIsInView] = useState(true);
   const [contextLost, setContextLost] = useState(false);
 
@@ -64,61 +67,43 @@ export function StoryCanvas({
   }, []);
 
   useEffect(() => {
-    if (tier !== '3d') return;
-    if (window.scrollY > 30) {
-      setHasScrolled(true);
-      return;
-    }
-
-    const onScroll = () => {
-      if (window.scrollY > 30) {
-        setHasScrolled(true);
-        window.removeEventListener('scroll', onScroll);
-      }
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [tier]);
-
-  useEffect(() => {
-    if (tier !== '3d' || !hasScrolled || !hostRef.current) return;
+    if (tier !== '3d' || !hostRef.current) return;
 
     const el = hostRef.current;
     const observer = new IntersectionObserver(
       (entries) => {
-        const intersecting = entries.some((e) => e.isIntersecting);
-        setIsInView(intersecting);
-        if (intersecting) {
-          setShouldMount3d(true);
-        }
+        setIsInView(entries.some((e) => e.isIntersecting));
       },
-      { rootMargin: '250px 0px' },
+      { rootMargin: '300px 0px' },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [tier, hasScrolled]);
+  }, [tier]);
 
-  const fallbackNode = (
-    <StoryFallback
-      activeChapter={activeChapter}
-      progress={chapterProgress}
-      label={fallbackLabel}
-    />
-  );
+  const show3d = tier === '3d' && !contextLost;
 
   return (
     <div ref={hostRef} className="relative h-full w-full">
-      {tier === '3d' && shouldMount3d && !contextLost ? (
-        <WebGLErrorBoundary fallback={fallbackNode}>
+      {show3d && (
+        <WebGLErrorBoundary onError={() => setContextLost(true)}>
           <LazyBusScene
             progressRef={progressRef}
             isActive={isInView}
+            onReady={() => setIsReady3d(true)}
             onContextLost={() => setContextLost(true)}
           />
         </WebGLErrorBoundary>
-      ) : (
-        fallbackNode
+      )}
+
+      {(!show3d || !isReady3d) && (
+        <div className="absolute inset-0">
+          <StoryFallback
+            activeChapter={activeChapter}
+            progress={chapterProgress}
+            label={fallbackLabel}
+          />
+        </div>
       )}
     </div>
   );
