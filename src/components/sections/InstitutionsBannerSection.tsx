@@ -55,7 +55,7 @@ export function InstitutionsBannerSection({
           <div className="flex lg:col-span-4 lg:justify-end">
             <Link
               href="/institutions"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FB6602] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#FB6602]/30 transition hover:-translate-y-0.5 hover:bg-[#e25b00] sm:w-auto sm:text-base"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#c74700] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#c74700]/30 transition hover:-translate-y-0.5 hover:bg-[#ad3d00] sm:w-auto sm:text-base"
             >
               <span>{cta}</span>
               <ArrowIcon className="h-4 w-4 shrink-0" />

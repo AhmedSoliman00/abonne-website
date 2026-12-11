@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { BellRing, Clock, PhoneMissed, TriangleAlert } from 'lucide-react';
 import { glassCardClass } from '@/components/ui/GlassCard';
 
@@ -39,7 +39,7 @@ export function ProblemSection({
     <section id="problem" className="relative px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
       <div className="mx-auto max-w-5xl space-y-14">
         {/* Section header card */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -55,7 +55,7 @@ export function ProblemSection({
           <h2 className="mt-4 text-2xl font-black leading-snug text-[#2c4059] sm:text-4xl">
             {headline}
           </h2>
-        </motion.div>
+        </m.div>
 
         {/* Morning Timeline Beats */}
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
@@ -65,13 +65,13 @@ export function ProblemSection({
               const isCallBeat = Boolean(beat.callStatus);
               const mobileImage =
                 idx === 0
-                  ? '/images/problem-waiting.png'
+                  ? '/images/problem-waiting.webp'
                   : idx === 3
-                    ? '/images/problem-dad-office.png'
+                    ? '/images/problem-dad-office.webp'
                     : null;
 
               return (
-                <motion.div
+                <m.div
                   key={beat.time}
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -122,14 +122,14 @@ export function ProblemSection({
                       />
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               );
             })}
           </div>
 
           {/* Accompanying Pixar Character Beats (Sticky on Desktop) */}
           <div className="hidden space-y-6 lg:sticky lg:top-24 lg:col-span-5 lg:block">
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.97 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -138,16 +138,16 @@ export function ProblemSection({
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-200">
                 <Image
-                  src="/images/problem-waiting.png"
+                  src="/images/problem-waiting.webp"
                   alt={timeline[0]?.title || ''}
                   fill
                   sizes="(max-width: 1024px) 100vw, 420px"
                   className="object-cover"
                 />
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.97 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -156,19 +156,19 @@ export function ProblemSection({
             >
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-slate-200">
                 <Image
-                  src="/images/problem-dad-office.png"
+                  src="/images/problem-dad-office.webp"
                   alt={timeline[3]?.title || ''}
                   fill
                   sizes="(max-width: 1024px) 100vw, 420px"
                   className="object-cover"
                 />
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
 
         {/* Stakes Callout */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
@@ -185,10 +185,10 @@ export function ProblemSection({
           <p className="mt-3 text-sm leading-relaxed text-white/85 sm:text-base">
             {safetyNote}
           </p>
-        </motion.div>
+        </m.div>
 
         {/* Turning Point Push Notification (illuminates the 3D scene) */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 26, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.5 }}
@@ -219,7 +219,7 @@ export function ProblemSection({
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

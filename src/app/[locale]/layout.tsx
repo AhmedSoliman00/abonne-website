@@ -2,23 +2,27 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Cairo, Plus_Jakarta_Sans } from 'next/font/google';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { routing, type AppLocale } from '@/i18n/routing';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
+import { buildRootGraphJsonLd } from '@/lib/schema';
 import { MetaPixel } from '@/components/analytics/MetaPixel';
+import { MotionProvider } from '@/components/providers/MotionProvider';
 import '../globals.css';
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
+  weight: ['400', '600', '700', '800', '900'],
   variable: '--font-cairo',
   display: 'swap',
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
   variable: '--font-jakarta',
   display: 'swap',
 });
@@ -59,60 +63,16 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const [messages, tMeta] = await Promise.all([
-    getMessages(),
-    getTranslations({ locale, namespace: 'metadata' }),
-  ]);
+  const tMeta = await getTranslations({ locale, namespace: 'metadata' });
 
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
   const siteUrl = getSiteUrl();
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${siteUrl}/#organization`,
-        name: 'Abonne',
-        url: siteUrl,
-        logo: {
-          '@type': 'ImageObject',
-          url: `${siteUrl}/brand/og-whatsapp-square.jpg`,
-          width: 600,
-          height: 600,
-        },
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${siteUrl}/#website`,
-        name: 'Abonne',
-        url: siteUrl,
-        description: tMeta('description'),
-        inLanguage: locale === 'ar' ? 'ar-EG' : 'en-US',
-        publisher: {
-          '@id': `${siteUrl}/#organization`,
-        },
-      },
-      {
-        '@type': 'SoftwareApplication',
-        name: 'Abonne',
-        applicationCategory: 'LifestyleApplication',
-        operatingSystem: 'iOS, Android',
-        inLanguage: ['ar', 'en'],
-        description: tMeta('description'),
-        image: `${siteUrl}/brand/og-whatsapp-card.jpg`,
-        screenshot: `${siteUrl}/images/hero-family.png`,
-        publisher: {
-          '@id': `${siteUrl}/#organization`,
-        },
-        offers: {
-          '@type': 'Offer',
-          price: '0',
-          priceCurrency: 'EGP',
-        },
-      },
-    ],
-  };
+  const jsonLd = buildRootGraphJsonLd({
+    locale: locale as AppLocale,
+    siteUrl,
+    description: tMeta('description'),
+  });
 
   return (
     <html
@@ -125,8 +85,8 @@ export default async function LocaleLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <NextIntlClientProvider messages={messages}>
-          {children}
+        <NextIntlClientProvider locale={locale} messages={{}}>
+          <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />

@@ -15,8 +15,8 @@
     "switchLocale": "عربي"
   },
   "hero": {
-    "headline": "Stop waiting on the curb. Know the exact minute the bus arrives.",
-    "subheadline": "Abonne connects you directly to your child's school or club bus — live tracking, smart arrival alerts, and instant safe-entry confirmation.",
+    "headline": "Not sure who's driving your child, or where they are right now?\nAbonne is with you every ride",
+    "subheadline": "Fixed transit doesn't always match your schedule, and private rides often leave you without updates. With Abonne, set your child's route yourself, receive offers from verified drivers, subscribe, and track every trip live with instant alerts and support by your side.",
     "primaryCta": "Download Abonne Free",
     "secondaryCta": "Get the Child Transit Safety Guide",
     "livePillTitle": "Bus is 4 minutes away",
@@ -117,7 +117,7 @@
           "Dedicated profile per child under your family account",
           "Easily add multiple children from one dashboard"
         ],
-        "image": "/images/app-mocks/step-1-add-child.png",
+        "image": "/images/app-mocks/step-1-add-child.webp",
         "imageAlt": "Add child profile screen in the Abonne app"
       },
       {
@@ -129,7 +129,7 @@
           "Flexible private or shared ride options",
           "Pick exact pickup times and monthly start date"
         ],
-        "image": "/images/app-mocks/step-2-create-request.png",
+        "image": "/images/app-mocks/step-2-create-request.webp",
         "imageAlt": "Create subscription request screen in the Abonne app"
       },
       {
@@ -141,7 +141,7 @@
           "Clear monthly pricing with zero hidden fees",
           "One-tap subscription approval with your chosen driver"
         ],
-        "image": "/images/app-mocks/step-3-accept-offer.png",
+        "image": "/images/app-mocks/step-3-accept-offer.webp",
         "imageAlt": "Accept driver offer modal in the Abonne app"
       },
       {
@@ -153,7 +153,7 @@
           "Live trip status & minute-by-minute ETA",
           "Manage today's rides and subscriptions in one view"
         ],
-        "image": "/images/app-mocks/step-4-live-track.png",
+        "image": "/images/app-mocks/step-4-live-track.webp",
         "imageAlt": "Abonne home screen showing active trip and live tracking button"
       }
     ]
@@ -496,7 +496,57 @@
       "errorGeneric": "Please check your institution name and phone number, then try again.",
       "invalidInstitution": "Please enter your school or nursery name.",
       "invalidPhone": "Please enter a valid mobile or WhatsApp number."
+    },
+    "faq": {
+      "eyebrow": "Institutional FAQs",
+      "headline": "Answers for schools, nurseries, and clubs",
+      "subheadline": "Key details on launching Abonne Fleet or Abonne Link at your campus.",
+      "items": [
+        {
+          "question": "What is the difference between Abonne Fleet and Abonne Link?",
+          "answer": "Abonne Fleet is built for schools and nurseries that operate their own buses to manage drivers, routes, and live boarding status. Abonne Link lets institutions with no internal fleet monitor associated external student trips on a unified Live Radar within strict campus privacy boundaries."
+        },
+        {
+          "question": "Can school administrators see student locations outside trip hours?",
+          "answer": "No. Abonne uses Permitted-Scope Live Radar: institutional teams only view active student trips linked to their campus during authorized school arrival and dismissal windows."
+        },
+        {
+          "question": "How fast can our school or nursery onboard with Abonne?",
+          "answer": "Institutions can activate dashboards, student link codes, and gate coordination in a few days without buying buses or installing complex legacy hardware."
+        },
+        {
+          "question": "Does Abonne support parents who use independent verified drivers?",
+          "answer": "Yes. With Abonne Link, parents retain full freedom to choose verified private or external drivers while giving school gates real-time visibility."
+        }
+      ]
     }
+  },
+  "faq": {
+    "eyebrow": "Frequently Asked Questions",
+    "headline": "Everything parents ask about Abonne",
+    "subheadline": "Clear answers on verified drivers, custom scheduling, live GPS tracking, and coverage in Egypt.",
+    "items": [
+      {
+        "question": "How does Abonne help me track my child's school or private ride?",
+        "answer": "With Abonne, you set your child's route and schedule (or link a school/club code), subscribe with a verified driver, and track every trip live on GPS with 5-minute arrival alerts, boarding confirmations, and dedicated support."
+      },
+      {
+        "question": "Is Abonne only for fixed school buses, or does it support custom schedules?",
+        "answer": "It supports both. When fixed buses don't fit your timing or private rides leave you without visibility, you create a custom private or shared ride request and receive transparent offers from verified drivers."
+      },
+      {
+        "question": "How does Abonne verify drivers before they submit offers?",
+        "answer": "Drivers complete identity and document verification before submitting offers on Abonne, and every active ride is monitored via live GPS tracking and a responsive parent support team."
+      },
+      {
+        "question": "What are the steps to subscribe my child on Abonne?",
+        "answer": "It takes 4 steps: 1) Add your child's profile, 2) Customize the route, pickup schedule, and start date, 3) Compare verified driver offers and accept the best fit, and 4) Track every ride live from the Home screen."
+      },
+      {
+        "question": "Where is Abonne available, and which devices are supported?",
+        "answer": "Abonne serves families, schools, nurseries, and clubs across Egypt (including Cairo, Giza, and Alexandria) on both iOS and Android."
+      }
+    ]
   }
 }
 

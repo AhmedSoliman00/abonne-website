@@ -1,0 +1,41 @@
+# Abonne (أبونيه) — Complete Product & Platform Context
+
+## Overview
+Abonne connects parents and educational institutions in Egypt to safe, transparent child transportation. Unlike traditional transport where parents wait without updates or rely on unverified private rides that mismatch their schedule, Abonne lets families set their own schedule and route, receive transparent offers from verified drivers, and track every trip live with automated notifications and support.
+
+## Core Capabilities for Parents
+1. **Add Child Profile**: Set home pickup point, school/club/activity drop-off, and trusted contacts.
+2. **Create Custom Ride Request**: Specify daily schedules and preferred timing that fit the family's routine.
+3. **Compare & Accept Verified Driver Offers**: Receive offers from vetted, verified drivers instead of searching blindly.
+4. **Live GPS Tracking & Alerts**: Monitor active trips in real time, receive 5-minute pre-arrival notifications, instant safe-boarding/arrival confirmations, and reach Abonne's support team whenever needed.
+
+## Core Capabilities for Institutions (Schools, Nurseries & Clubs)
+- **Abonne Fleet**: Designed for institutions that own or operate their own buses. Provides live fleet telemetry, route oversight, supervisor coordination, and parent code activation.
+- **Abonne Link**: Designed for institutions without an internal fleet (or operating mixed fleets). Parents link external or third-party student rides to the institution so operations teams gain Permitted-Scope Live Radar visibility at campus gates without purchasing buses or managing fleet overhead.
+- **Permitted-Scope Live Radar**: Strict privacy boundary ensuring institutions only see active trips linked to their students/campus within authorized trip windows.
+
+## Frequently Asked Questions
+
+### How does Abonne work for parents?
+Parents add their child's profile, post their required route and schedule, receive offers from verified drivers, subscribe to the best fit, and then track every trip live with push notifications and dedicated support.
+
+### Is Abonne only for school buses, or does it support private/custom rides?
+Abonne supports both institutional school/club buses (via school codes) and custom child transportation schedules where verified drivers submit offers directly to parents.
+
+### How does Abonne verify drivers?
+Drivers undergo identity and document verification before they can submit ride offers or operate on the platform, and trips are tracked with live GPS and support oversight.
+
+### What is the difference between Abonne Fleet and Abonne Link?
+Abonne Fleet is for schools and nurseries managing their own buses. Abonne Link lets institutions monitor associated external student rides on the same Live Radar without owning any buses.
+
+### Where is Abonne available?
+Abonne serves families, schools, nurseries, and sporting clubs in Egypt (including Cairo, Giza, and Alexandria) and is expanding regionally across MENA.
+
+## Canonical URLs
+- Arabic Home: https://abonne.site/ar
+- English Home: https://abonne.site/en
+- Arabic Institutions: https://abonne.site/ar/institutions
+- English Institutions: https://abonne.site/en/institutions
+- Arabic Download: https://abonne.site/ar/download
+- English Download: https://abonne.site/en/download
+- Sitemap: https://abonne.site/sitemap.xml

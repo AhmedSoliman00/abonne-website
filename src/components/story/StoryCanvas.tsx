@@ -54,7 +54,9 @@ export function StoryCanvas({
 }: StoryCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [tier, setTier] = useState<ExperienceTier>('fallback');
+  const [hasScrolled, setHasScrolled] = useState(false);
   const [shouldMount3d, setShouldMount3d] = useState(false);
+  const [isInView, setIsInView] = useState(true);
   const [contextLost, setContextLost] = useState(false);
 
   useEffect(() => {
@@ -62,22 +64,40 @@ export function StoryCanvas({
   }, []);
 
   useEffect(() => {
-    if (tier !== '3d' || !hostRef.current) return;
+    if (tier !== '3d') return;
+    if (window.scrollY > 30) {
+      setHasScrolled(true);
+      return;
+    }
+
+    const onScroll = () => {
+      if (window.scrollY > 30) {
+        setHasScrolled(true);
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [tier]);
+
+  useEffect(() => {
+    if (tier !== '3d' || !hasScrolled || !hostRef.current) return;
 
     const el = hostRef.current;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
+        const intersecting = entries.some((e) => e.isIntersecting);
+        setIsInView(intersecting);
+        if (intersecting) {
           setShouldMount3d(true);
-          observer.disconnect();
         }
       },
-      { rootMargin: '450px 0px' },
+      { rootMargin: '250px 0px' },
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [tier]);
+  }, [tier, hasScrolled]);
 
   const fallbackNode = (
     <StoryFallback
@@ -93,6 +113,7 @@ export function StoryCanvas({
         <WebGLErrorBoundary fallback={fallbackNode}>
           <LazyBusScene
             progressRef={progressRef}
+            isActive={isInView}
             onContextLost={() => setContextLost(true)}
           />
         </WebGLErrorBoundary>

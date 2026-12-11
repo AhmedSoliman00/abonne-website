@@ -33,7 +33,7 @@ export function ClosingSection({
               location="closing_banner"
               label={ctaLabel}
               locale={locale}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FB6602] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-[#FB6602]/30 transition hover:-translate-y-0.5 hover:bg-[#e25b00]"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c74700] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-[#c74700]/30 transition hover:-translate-y-0.5 hover:bg-[#ad3d00]"
             >
               <Download className="h-5 w-5" />
               <span>{ctaLabel}</span>
@@ -44,10 +44,11 @@ export function ClosingSection({
         <div className="lg:col-span-6">
           <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-white/15 bg-[#1e2d40] shadow-2xl">
             <Image
-              src="/images/closing-family.png"
+              src="/images/closing-family.webp"
               alt={imageAlt}
               fill
-              sizes="(max-width: 1024px) 100vw, 520px"
+              quality={80}
+              sizes="(max-width: 1024px) 94vw, 520px"
               className="object-cover"
             />
           </div>

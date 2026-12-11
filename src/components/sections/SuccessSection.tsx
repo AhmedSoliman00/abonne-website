@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import { BellRing, BriefcaseBusiness, Clock4 } from 'lucide-react';
 import { glassCardClass } from '@/components/ui/GlassCard';
 
@@ -28,7 +28,7 @@ export function SuccessSection({
       className="relative px-4 py-20 sm:px-6 sm:py-28 lg:px-8"
     >
       <div className="mx-auto max-w-5xl">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
@@ -44,13 +44,13 @@ export function SuccessSection({
           <h2 className="mt-3 text-2xl font-black text-[#2c4059] sm:text-4xl">
             {headline}
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {cards.map((card, idx) => {
             const Icon = CARD_ICONS[idx % CARD_ICONS.length];
             return (
-              <motion.div
+              <m.div
                 key={card.title}
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export function SuccessSection({
                 <p className="mt-2.5 text-sm leading-relaxed text-[#2c4059]/75">
                   {card.description}
                 </p>
-              </motion.div>
+              </m.div>
             );
           })}
         </div>

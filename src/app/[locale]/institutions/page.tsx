@@ -2,9 +2,15 @@ import type { Metadata } from 'next';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing, type AppLocale } from '@/i18n/routing';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
+import {
+  buildBreadcrumbJsonLd,
+  buildInstitutionsServiceJsonLd,
+  type FaqItem,
+} from '@/lib/schema';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { FaqSection } from '@/components/sections/FaqSection';
 import {
   LiveRadarShowcase,
   type LiveRadarCopy,
@@ -106,7 +112,33 @@ export default async function InstitutionsPage({
       forFamilies: { title: string; points: string[] };
     };
     demo: InstitutionDemoCopy;
+    faq: {
+      eyebrow: string;
+      headline: string;
+      subheadline: string;
+      items: FaqItem[];
+    };
   };
+
+  const siteUrl = getSiteUrl();
+  const serviceJsonLd = buildInstitutionsServiceJsonLd({
+    locale,
+    siteUrl,
+    name: inst.hero.headline,
+    description: inst.hero.subheadline,
+    fleetName: inst.plans.fleet.title,
+    fleetDescription: inst.plans.fleet.subtitle,
+    linkName: inst.plans.link.title,
+    linkDescription: inst.plans.link.subtitle,
+  });
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd({
+    siteUrl,
+    locale,
+    items: [
+      { name: 'Abonne', path: '' },
+      { name: locale === 'ar' ? 'للمؤسسات' : 'For Institutions', path: '/institutions' },
+    ],
+  });
 
   const isRtl = locale === 'ar';
   const ArrowIcon = isRtl ? ArrowDownLeft : ArrowDownRight;
@@ -115,6 +147,14 @@ export default async function InstitutionsPage({
 
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Navbar locale={locale} currentPath="/institutions" />
 
       <main className="flex-1">
@@ -362,6 +402,15 @@ export default async function InstitutionsPage({
 
         {/* 6. Fast 3-Field B2B Demo Request Form */}
         <InstitutionDemoForm locale={locale} copy={inst.demo} />
+
+        {/* 7. Institutional FAQs + FAQPage JSON-LD */}
+        <FaqSection
+          id="institutions-faq"
+          eyebrow={inst.faq.eyebrow}
+          headline={inst.faq.headline}
+          subheadline={inst.faq.subheadline}
+          items={inst.faq.items}
+        />
       </main>
 
       <Footer locale={locale} />

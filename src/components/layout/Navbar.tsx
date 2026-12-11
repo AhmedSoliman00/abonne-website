@@ -23,8 +23,9 @@ export async function Navbar({ locale, currentPath = '/' }: NavbarProps) {
         >
           <div className="overflow-hidden rounded-xl shadow-sm">
             <Image
-              src="/brand/ab-logo-orange.jpg"
-              alt="Abonne"
+              src="/brand/ab-logo-orange.webp"
+              alt=""
+              aria-hidden="true"
               width={40}
               height={40}
               priority
@@ -93,7 +94,7 @@ export async function Navbar({ locale, currentPath = '/' }: NavbarProps) {
             location="navbar"
             label={t('cta')}
             locale={locale}
-            className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#FB6602] px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-[#FB6602]/30 transition hover:bg-[#e25b00] sm:px-5 sm:py-2 sm:text-sm"
+            className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#c74700] px-3 py-1.5 text-xs font-bold text-white shadow-sm shadow-[#c74700]/30 transition hover:bg-[#ad3d00] sm:px-5 sm:py-2 sm:text-sm"
           >
             <span className="sm:hidden">{t('ctaShort')}</span>
             <span className="hidden sm:inline">{t('cta')}</span>

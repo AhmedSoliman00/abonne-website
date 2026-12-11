@@ -5,7 +5,8 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { DownloadClient } from '@/components/download/DownloadClient';
 import { Link } from '@/i18n/navigation';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
+import { buildBreadcrumbJsonLd } from '@/lib/schema';
 
 export async function generateMetadata({
   params,
@@ -33,9 +34,15 @@ export default async function DownloadPage({
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale, namespace: 'downloadPage' });
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://abonne.site'
-  ).replace(/\/$/, '');
+  const siteUrl = getSiteUrl();
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd({
+    siteUrl,
+    locale,
+    items: [
+      { name: 'Abonne', path: '' },
+      { name: t('title'), path: '/download' },
+    ],
+  });
 
   const qrTarget = `${siteUrl}/api/download`;
   const qrDataUrl = await QRCode.toDataURL(qrTarget, {
@@ -49,6 +56,10 @@ export default async function DownloadPage({
 
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Navbar locale={locale} />
 
       <main className="flex flex-1 items-center justify-center bg-gradient-to-b from-[#fcfaf8] to-[#fff4e6] px-4 py-16 sm:px-6">

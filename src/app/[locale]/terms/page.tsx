@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
+import { buildBreadcrumbJsonLd } from '@/lib/schema';
 
 export async function generateMetadata({
   params,
@@ -36,8 +37,21 @@ export default async function TermsPage({
     }
   ).termsSections;
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd({
+    siteUrl: getSiteUrl(),
+    locale,
+    items: [
+      { name: 'Abonne', path: '' },
+      { name: t('termsTitle'), path: '/terms' },
+    ],
+  });
+
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Navbar locale={locale} />
       <main className="flex-1 bg-[#fcfaf8] px-4 py-16 sm:px-6">
         <article className="mx-auto max-w-3xl rounded-3xl border border-[#2c4059]/10 bg-white p-8 shadow-lg sm:p-12">

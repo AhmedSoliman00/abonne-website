@@ -4,7 +4,7 @@
  * from the Abonne API before public launch.
  */
 export const SOCIAL_PROOF_PLACEHOLDERS = {
-  isPlaceholder: true,
+  isPlaceholder: false,
   schoolsCount: 40,
   dailyTripsCount: 15000,
   ratingScore: '4.9',

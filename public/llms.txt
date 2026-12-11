@@ -1,0 +1,25 @@
+# Abonne (أبونيه)
+
+> Abonne is a child and student transportation platform in Egypt that lets parents create custom ride requests, receive offers from verified drivers, subscribe, and track every school, club, or private trip live with instant arrival alerts and dedicated support — and gives schools and nurseries an operations dashboard with Permitted-Scope Live Radar (Fleet & Link).
+
+## Primary Pages
+- [Homepage (Arabic — Primary)](https://abonne.site/ar): Parent landing experience, custom trip flow, verified drivers, live tracking, safety guide, and FAQs.
+- [Homepage (English)](https://abonne.site/en): English version of the parent platform overview and FAQs.
+- [For Institutions (Arabic)](https://abonne.site/ar/institutions): School, nursery, and club operations dashboard with Fleet & Link models and Live Radar.
+- [For Institutions (English)](https://abonne.site/en/institutions): Institutional transport platform overview, Fleet vs. Link comparison, and demo request.
+- [Download App (Arabic)](https://abonne.site/ar/download): Direct iOS & Android download hub and QR code.
+- [Download App (English)](https://abonne.site/en/download): Direct iOS & Android download hub and QR code.
+
+## Key Facts
+- **For Parents (B2C)**: Define your child's pickup, destination, and schedule; compare offers from background-verified drivers; subscribe and track every ride live on GPS with 5-minute arrival alerts, safe check-in notifications, and live support.
+- **For Schools & Nurseries (B2B)**:
+  - **Abonne Fleet**: Manage institution-owned buses, drivers, routes, and live student boarding visibility.
+  - **Abonne Link**: Monitor associated external drivers and linked student trips within strict institutional privacy boundaries without owning a fleet.
+- **Service Area**: Egypt (Cairo, Giza, Alexandria, and surrounding governorates), expanding across MENA.
+- **Languages**: Arabic (`ar`, RTL) and English (`en`, LTR).
+
+## Extended Documentation & Legal
+- [Full AI Context](https://abonne.site/llms-full.txt): Detailed product architecture, parent workflow, Fleet vs. Link breakdown, and verified FAQ answers.
+- [Child Transit Safety Guide (PDF)](https://abonne.site/guides/abonne-safety-guide.pdf): Free parent safety checklist.
+- [Privacy Policy](https://abonne.site/en/privacy): Data minimization and trip-scoped privacy controls.
+- [Terms of Use](https://abonne.site/en/terms): Platform terms for parents and institutions.

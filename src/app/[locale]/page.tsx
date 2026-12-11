@@ -19,8 +19,11 @@ import { SuccessSection } from '@/components/sections/SuccessSection';
 import { LeadMagnetSection } from '@/components/sections/LeadMagnetSection';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
 import { InstitutionsBannerSection } from '@/components/sections/InstitutionsBannerSection';
+import { FaqSection } from '@/components/sections/FaqSection';
 import { ClosingSection } from '@/components/sections/ClosingSection';
 import { SOCIAL_PROOF_PLACEHOLDERS } from '@/config/social-proof';
+import { getSiteUrl } from '@/lib/seo';
+import { buildHowToJsonLd, type FaqItem } from '@/lib/schema';
 
 export default async function HomePage({
   params,
@@ -74,6 +77,24 @@ export default async function HomePage({
       };
     }
   ).homeBanner;
+  const faqMsg = messages.faq as {
+    eyebrow: string;
+    headline: string;
+    subheadline: string;
+    items: FaqItem[];
+  };
+
+  const siteUrl = getSiteUrl();
+  const howToJsonLd = buildHowToJsonLd({
+    name: tAppJourney('headline'),
+    description: tAppJourney('subheadline'),
+    siteUrl,
+    steps: appJourneyMsg.steps.map((step) => ({
+      name: step.title,
+      text: step.description,
+      image: step.image,
+    })),
+  });
 
   const numberLocale = locale === 'ar' ? 'ar-EG' : 'en-US';
   const reviewsFormatted = SOCIAL_PROOF_PLACEHOLDERS.reviewsCount.toLocaleString(
@@ -82,6 +103,10 @@ export default async function HomePage({
 
   return (
     <div className="flex min-h-screen flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
+      />
       <Navbar locale={locale} />
 
       <main className="flex-1">
@@ -185,6 +210,14 @@ export default async function HomePage({
           description={institutionsBannerMsg.description}
           cta={institutionsBannerMsg.cta}
           pills={institutionsBannerMsg.pills}
+        />
+
+        {/* Frequently Asked Questions + FAQPage JSON-LD */}
+        <FaqSection
+          eyebrow={faqMsg.eyebrow}
+          headline={faqMsg.headline}
+          subheadline={faqMsg.subheadline}
+          items={faqMsg.items}
         />
 
         {/* 8. Closing Banner */}

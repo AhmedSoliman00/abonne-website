@@ -6,17 +6,12 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { Navigation, Radio, ShieldCheck, WifiOff } from 'lucide-react';
 import {
   trackStoryChapterView,
   type StoryChapterId,
 } from '@/lib/analytics';
 import { StoryCanvas } from './StoryCanvas';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export interface StoryTelemetryCopy {
   problemBadge: string;
@@ -73,63 +68,87 @@ export function StoryExperience({
     const el = containerRef.current;
     if (!el) return;
 
+    let cancelled = false;
+    let cleanupScroll: (() => void) | undefined;
+
     const prefersReduced =
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const isFinePointer =
+      window.matchMedia?.('(pointer: fine)').matches ?? false;
 
-    let lenis: Lenis | null = null;
-    let tickHandler: ((time: number) => void) | null = null;
+    async function setupScrollEffects() {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import('gsap'),
+        import('gsap/ScrollTrigger'),
+      ]);
+      if (cancelled) return;
 
-    if (!prefersReduced) {
-      lenis = new Lenis({
-        duration: 1.15,
-        smoothWheel: true,
-        touchMultiplier: 1.2,
-      });
+      gsap.registerPlugin(ScrollTrigger);
 
-      lenis.on('scroll', ScrollTrigger.update);
-      tickHandler = (time: number) => {
-        lenis?.raf(time * 1000);
+      let lenis: InstanceType<typeof import('lenis').default> | null = null;
+      let tickHandler: ((time: number) => void) | null = null;
+
+      if (!prefersReduced && isFinePointer) {
+        const { default: Lenis } = await import('lenis');
+        if (cancelled) return;
+
+        lenis = new Lenis({
+          duration: 1.15,
+          smoothWheel: true,
+        });
+
+        lenis.on('scroll', ScrollTrigger.update);
+        tickHandler = (time: number) => {
+          lenis?.raf(time * 1000);
+        };
+        gsap.ticker.add(tickHandler);
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      const ctx = gsap.context(() => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+          onUpdate: (self) => {
+            progressRef.current = self.progress;
+            const chapter = getChapterFromProgress(self.progress);
+
+            setActiveChapter((prev) => {
+              if (prev !== chapter) {
+                setHudProgress(self.progress);
+                if (!seenChaptersRef.current.has(chapter)) {
+                  seenChaptersRef.current.add(chapter);
+                  trackStoryChapterView(chapter, locale);
+                }
+                return chapter;
+              }
+              return prev;
+            });
+
+            // Update fallback progress discreetly (~8% steps) so React never re-renders at 60fps
+            setHudProgress((prev) =>
+              Math.abs(prev - self.progress) >= 0.08 ? self.progress : prev,
+            );
+          },
+        });
+      }, containerRef);
+
+      cleanupScroll = () => {
+        ctx.revert();
+        if (tickHandler) {
+          gsap.ticker.remove(tickHandler);
+        }
+        lenis?.destroy();
       };
-      gsap.ticker.add(tickHandler);
-      gsap.ticker.lagSmoothing(0);
     }
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: true,
-        onUpdate: (self) => {
-          progressRef.current = self.progress;
-          const chapter = getChapterFromProgress(self.progress);
-
-          setActiveChapter((prev) => {
-            if (prev !== chapter) {
-              setHudProgress(self.progress);
-              if (!seenChaptersRef.current.has(chapter)) {
-                seenChaptersRef.current.add(chapter);
-                trackStoryChapterView(chapter, locale);
-              }
-              return chapter;
-            }
-            return prev;
-          });
-
-          // Update fallback progress discreetly (~8% steps) so React never re-renders at 60fps
-          setHudProgress((prev) =>
-            Math.abs(prev - self.progress) >= 0.08 ? self.progress : prev,
-          );
-        },
-      });
-    }, containerRef);
+    setupScrollEffects();
 
     return () => {
-      ctx.revert();
-      if (tickHandler) {
-        gsap.ticker.remove(tickHandler);
-      }
-      lenis?.destroy();
+      cancelled = true;
+      cleanupScroll?.();
     };
   }, [locale]);
 
@@ -166,7 +185,7 @@ export function StoryExperience({
 
         {/* Live Bus Telemetry HUD (snaps alive when light reveals the bus) */}
         {telemetryCopy && (
-          <div className="pointer-events-none absolute inset-x-4 top-20 z-20 flex justify-center lg:inset-x-8 lg:top-24 lg:justify-end">
+          <div className="pointer-events-none absolute inset-x-8 top-24 z-20 hidden justify-end lg:flex">
             <div
               className={`flex items-center gap-3 rounded-2xl border px-4 py-2.5 shadow-xl backdrop-blur-md transition-all duration-500 ${
                 isLit

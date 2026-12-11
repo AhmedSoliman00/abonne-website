@@ -12,17 +12,22 @@ export function getSiteUrl(): string {
 const KEYWORDS: Record<AppLocale, string[]> = {
   ar: [
     'Abonne',
+    'أبونيه',
     'تتبع باص المدرسة',
+    'توصيل أطفال للمدارس في مصر',
+    'سائقين متحقق منهم لتوصيل الأطفال',
     'تطبيق متابعة حافلة المدرسة',
     'تتبع باص النادي',
     'أمان تنقلات الأطفال',
     'تنبيه وصول الباص',
-    'إدارة رحلات المدارس',
-    'تطبيق أولياء الأمور',
+    'إدارة رحلات المدارس والحضانات',
+    'تطبيق أولياء الأمور مصر',
   ],
   en: [
     'Abonne',
-    'school bus tracking app',
+    'school bus tracking app Egypt',
+    'verified school drivers Cairo',
+    'child transportation app Egypt',
     'live club bus tracker',
     'student transit safety',
     'bus arrival alerts for parents',
@@ -70,6 +75,10 @@ export async function buildPageMetadata({
       telephone: false,
       email: false,
       address: false,
+    },
+    other: {
+      'geo.region': 'EG',
+      'geo.placename': 'Cairo, Egypt',
     },
     alternates: {
       canonical: canonicalPath,

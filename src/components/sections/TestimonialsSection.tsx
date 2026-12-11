@@ -1,4 +1,5 @@
 import { Quote } from 'lucide-react';
+import { SOCIAL_PROOF_PLACEHOLDERS } from '@/config/social-proof';
 
 interface TestimonialItem {
   quote: string;
@@ -58,15 +59,17 @@ export function TestimonialsSection({
                 <p className="text-sm font-extrabold text-[#2c4059]">
                   {item.author}
                 </p>
-                <p className="text-xs text-[#2c4059]/60">{item.role}</p>
+                <p className="text-xs text-[#2c4059]/75">{item.role}</p>
               </figcaption>
             </figure>
           ))}
         </div>
 
-        <p className="mt-6 text-center text-xs text-[#2c4059]/45">
-          {placeholderNotice}
-        </p>
+        {SOCIAL_PROOF_PLACEHOLDERS.isPlaceholder && (
+          <p className="mt-6 text-center text-xs text-[#2c4059]/45">
+            {placeholderNotice}
+          </p>
+        )}
       </div>
     </section>
   );

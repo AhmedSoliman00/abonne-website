@@ -23,7 +23,7 @@ export async function HeroSection({ locale }: HeroSectionProps) {
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
         {/* Copy Column (Grunt Test clarity in < 5 seconds) */}
         <div className="space-y-6 lg:col-span-6">
-          <h1 className="text-3xl font-black leading-[1.2] tracking-tight text-[#2c4059] sm:text-5xl lg:text-[3.1rem]">
+          <h1 className="whitespace-pre-line text-3xl font-black leading-[1.2] tracking-tight text-[#2c4059] sm:text-5xl lg:text-[3.1rem]">
             {t('headline')}
           </h1>
 
@@ -38,7 +38,7 @@ export async function HeroSection({ locale }: HeroSectionProps) {
               location="hero_primary"
               label={t('primaryCta')}
               locale={locale}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FB6602] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#FB6602]/30 transition hover:-translate-y-0.5 hover:bg-[#e25b00] active:translate-y-0"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c74700] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#c74700]/30 transition hover:-translate-y-0.5 hover:bg-[#ad3d00] active:translate-y-0"
             >
               <Download className="h-5 w-5" />
               <span>{t('primaryCta')}</span>
@@ -53,7 +53,7 @@ export async function HeroSection({ locale }: HeroSectionProps) {
             </a>
           </div>
 
-          <p className="flex items-center gap-2 text-xs font-semibold text-[#2c4059]/60">
+          <p className="flex items-center gap-2 text-xs font-semibold text-[#2c4059]/75">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
             <span>{t('trustNote')}</span>
           </p>
@@ -63,11 +63,13 @@ export async function HeroSection({ locale }: HeroSectionProps) {
         <div className="relative lg:col-span-6">
           <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[2.25rem] border border-white/60 bg-[#fff2e2] shadow-2xl shadow-[#2c4059]/15 sm:min-h-[420px] lg:min-h-[510px]">
             <Image
-              src="/images/hero-family.png"
+              src="/images/hero-family.webp"
               alt={t('imageAlt')}
               fill
               priority
-              sizes="(max-width: 1024px) 100vw, 58vw"
+              fetchPriority="high"
+              quality={82}
+              sizes="(max-width: 640px) 94vw, (max-width: 1024px) 92vw, 56vw"
               className="object-cover"
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2c4059]/30 via-transparent to-transparent" />
@@ -77,7 +79,7 @@ export async function HeroSection({ locale }: HeroSectionProps) {
               <div className="flex items-center gap-3 rounded-2xl border border-white/60 bg-white/92 p-3.5 shadow-xl backdrop-blur-md">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#FB6602] shadow-sm">
                   <Image
-                    src="/brand/ab-logo-orange.jpg"
+                    src="/brand/ab-logo-orange.webp"
                     alt="Abonne App"
                     width={44}
                     height={44}

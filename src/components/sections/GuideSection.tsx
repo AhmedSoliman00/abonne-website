@@ -79,7 +79,7 @@ export function GuideSection({
             <p className="mt-1 text-sm font-bold text-[#2c4059]/75">
               {ratingLabel}
             </p>
-            <p className="mt-0.5 text-xs text-[#2c4059]/55">{reviewsSub}</p>
+            <p className="mt-0.5 text-xs text-[#2c4059]/75">{reviewsSub}</p>
           </div>
         </div>
 

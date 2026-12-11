@@ -7,6 +7,7 @@ import * as THREE from 'three';
 
 interface BusSceneProps {
   progressRef: MutableRefObject<number>;
+  isActive?: boolean;
   onContextLost?: () => void;
 }
 
@@ -484,16 +485,24 @@ function BusAndWorld({ progressRef }: { progressRef: MutableRefObject<number> })
   );
 }
 
-export default function BusScene({ progressRef, onContextLost }: BusSceneProps) {
-  const [dpr, setDpr] = useState(1.25);
+export default function BusScene({
+  progressRef,
+  isActive = true,
+  onContextLost,
+}: BusSceneProps) {
+  const [isMobileViewport] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 1024,
+  );
+  const [dpr, setDpr] = useState(() => (isMobileViewport ? 1 : 1.25));
 
   return (
     <Canvas
-      shadows="percentage"
-      dpr={[1, dpr]}
+      shadows={!isMobileViewport}
+      frameloop={isActive ? 'always' : 'demand'}
+      dpr={isMobileViewport ? 1 : [1, dpr]}
       camera={{ position: [3.2, 2.4, -1.5], fov: 44, near: 0.5, far: 140 }}
       gl={{
-        antialias: true,
+        antialias: !isMobileViewport,
         powerPreference: 'high-performance',
         alpha: false,
       }}
@@ -511,7 +520,7 @@ export default function BusScene({ progressRef, onContextLost }: BusSceneProps) 
     >
       <PerformanceMonitor
         onDecline={() => setDpr(1)}
-        onIncline={() => setDpr(1.5)}
+        onIncline={() => setDpr(isMobileViewport ? 1 : 1.5)}
       />
       <AdaptiveDpr pixelated />
       <BusAndWorld progressRef={progressRef} />

@@ -11,14 +11,14 @@ export async function Footer({ locale }: FooterProps) {
   const navT = await getTranslations({ locale, namespace: 'nav' });
 
   return (
-    <footer className="border-t border-[#2c4059]/10 bg-[#2c4059] text-white">
+    <footer className="border-t border-[#051D3F]/10 bg-[#051D3F] text-white">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-4">
           <div className="space-y-4 md:col-span-1">
             <div dir="ltr" className="inline-flex items-center gap-3">
               <div className="overflow-hidden rounded-2xl border border-white/15 shadow-md">
                 <Image
-                  src="/brand/ab-logo-orange.jpg"
+                  src="/brand/ab-logo-orange.webp"
                   alt="Abonne"
                   width={52}
                   height={52}
@@ -33,7 +33,7 @@ export async function Footer({ locale }: FooterProps) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#FB6602]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ffa66b]">
               {t('productHeading')}
             </h3>
             <ul className="space-y-2 text-sm text-white/80">
@@ -64,7 +64,7 @@ export async function Footer({ locale }: FooterProps) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ef7b3e]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ffa66b]">
               {t('legalHeading')}
             </h3>
             <ul className="space-y-2 text-sm text-white/80">
@@ -82,7 +82,7 @@ export async function Footer({ locale }: FooterProps) {
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ef7b3e]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#ffa66b]">
               {t('schoolsHeading')}
             </h3>
             <Link
@@ -90,14 +90,14 @@ export async function Footer({ locale }: FooterProps) {
               className="block rounded-2xl border border-white/15 bg-white/5 p-4 text-sm text-white/85 transition hover:border-[#FB6602]/60 hover:bg-white/10"
             >
               <p>{t('schoolsSoon')}</p>
-              <p className="mt-2 text-xs font-extrabold text-[#FB6602]">
+              <p className="mt-2 text-xs font-extrabold text-[#ffa66b]">
                 {t('schoolsCta')} →
               </p>
             </Link>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/60 sm:text-start">
+        <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-white/75 sm:text-start">
           {t('copyright', { year: new Date().getFullYear() })}
         </div>
       </div>

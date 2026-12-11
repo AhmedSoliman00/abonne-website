@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
-  motion,
+  m,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -100,7 +100,7 @@ function OpeningSchoolGate({
           height="59"
           fill="url(#schoolyard-glow)"
         />
-        <motion.g
+        <m.g
           initial={false}
           animate={{ opacity: isOpen ? 1 : 0.15, scale: isOpen ? 1 : 0.8 }}
           transition={gateTransition}
@@ -115,10 +115,10 @@ function OpeningSchoolGate({
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-        </motion.g>
+        </m.g>
 
         {/* Left Animated Gate Door */}
-        <motion.g
+        <m.g
           initial={false}
           animate={{ scaleX: isOpen ? 0.18 : 1 }}
           transition={gateTransition}
@@ -137,10 +137,10 @@ function OpeningSchoolGate({
           <line x1="67" y1="57" x2="67" y2="106" stroke="#FFFFFF" strokeOpacity="0.28" strokeWidth="2" />
           <line x1="78" y1="57" x2="78" y2="106" stroke="#FFFFFF" strokeOpacity="0.28" strokeWidth="2" />
           <circle cx="84" cy="82" r="2.2" fill="#FB6602" />
-        </motion.g>
+        </m.g>
 
         {/* Right Animated Gate Door */}
-        <motion.g
+        <m.g
           initial={false}
           animate={{ scaleX: isOpen ? 0.18 : 1 }}
           transition={gateTransition}
@@ -159,7 +159,7 @@ function OpeningSchoolGate({
           <line x1="113" y1="57" x2="113" y2="106" stroke="#FFFFFF" strokeOpacity="0.28" strokeWidth="2" />
           <line x1="124" y1="57" x2="124" y2="106" stroke="#FFFFFF" strokeOpacity="0.28" strokeWidth="2" />
           <circle cx="96" cy="82" r="2.2" fill="#FB6602" />
-        </motion.g>
+        </m.g>
 
         {/* Left & Right Navy Pillars */}
         <rect x="28" y="51" width="18" height="59" rx="2" fill="#051D3F" />
@@ -417,7 +417,7 @@ export function AppJourneySection({
               strokeLinecap="round"
             />
             {/* Animated Brand Orange Road */}
-            <motion.path
+            <m.path
               d={roadPath}
               fill="none"
               stroke="#FB6602"
@@ -426,7 +426,7 @@ export function AppJourneySection({
               style={roadStyle}
             />
             {/* White Dashed Center Stripes */}
-            <motion.path
+            <m.path
               d={roadPath}
               fill="none"
               stroke="#FFFFFF"
@@ -457,12 +457,12 @@ export function AppJourneySection({
             aria-hidden="true"
             className="pointer-events-none absolute bottom-2 left-1/2 top-10 z-20 -translate-x-1/2 md:hidden"
           >
-            <motion.div
+            <m.div
               style={{ top: mobileBusTop }}
               className="relative -translate-y-1/2"
             >
               <TopDownAbonneBus compact />
-            </motion.div>
+            </m.div>
           </div>
 
           <div className="relative z-10 space-y-16 md:space-y-24">
@@ -478,7 +478,7 @@ export function AppJourneySection({
                   className="grid items-center gap-8 md:grid-cols-12 md:gap-10"
                 >
                   {/* Phone Mockup Column */}
-                  <motion.div
+                  <m.div
                     initial={
                       prefersReduced
                         ? false
@@ -519,7 +519,7 @@ export function AppJourneySection({
 
                         {/* Floating Step Number Badge on Phone Edge */}
                         <div
-                          className={`absolute -top-3 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-white bg-[#FB6602] text-sm font-black text-white shadow-lg shadow-[#FB6602]/40 ${
+                          className={`absolute -top-3 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-white bg-[#c74700] text-sm font-black text-white shadow-lg shadow-[#c74700]/40 ${
                             phoneOnRight ? '-left-3' : '-right-3'
                           }`}
                         >
@@ -527,10 +527,10 @@ export function AppJourneySection({
                         </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </m.div>
 
                   {/* Description Card Column */}
-                  <motion.div
+                  <m.div
                     dir={textDir}
                     initial={prefersReduced ? false : { opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -573,7 +573,7 @@ export function AppJourneySection({
                         ))}
                       </ul>
                     </GlassCard>
-                  </motion.div>
+                  </m.div>
                 </div>
               );
             })}
@@ -592,7 +592,7 @@ export function AppJourneySection({
           />
 
           {/* Realistic Abonne Mobile Push Notification Card */}
-          <motion.div
+          <m.div
             initial={false}
             animate={
               hasArrived
@@ -609,7 +609,7 @@ export function AppJourneySection({
           >
             <div className="flex items-start gap-3">
               <Image
-                src="/brand/ab-logo-orange.jpg"
+                src="/brand/ab-logo-orange.webp"
                 alt="Abonne"
                 width={40}
                 height={40}
@@ -635,7 +635,7 @@ export function AppJourneySection({
                 </p>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Bottom CTA Anchored at End of Road */}
@@ -645,7 +645,7 @@ export function AppJourneySection({
             location="app_journey_section"
             label={ctaLabel}
             locale={locale}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FB6602] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-[#FB6602]/30 transition hover:-translate-y-0.5 hover:bg-[#e25b00]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c74700] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-[#c74700]/30 transition hover:-translate-y-0.5 hover:bg-[#ad3d00]"
           >
             <Download className="h-5 w-5" />
             <span>{ctaLabel}</span>
