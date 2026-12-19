@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import {
   Bus,
   CheckCircle2,
@@ -187,7 +187,7 @@ export function LiveRadarShowcase({ locale, copy }: LiveRadarShowcaseProps) {
 
               {/* Rotating Radar Sweep Beam */}
               {!prefersReduced && (
-                <motion.div
+                <m.div
                   aria-hidden="true"
                   animate={{ rotate: 360 }}
                   transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
@@ -220,7 +220,7 @@ export function LiveRadarShowcase({ locale, copy }: LiveRadarShowcaseProps) {
                 const isInternal = vehicle.type === 'internal';
 
                 return (
-                  <motion.div
+                  <m.div
                     key={vehicle.id}
                     initial={prefersReduced ? false : { opacity: 0, scale: 0.7 }}
                     animate={
@@ -266,7 +266,7 @@ export function LiveRadarShowcase({ locale, copy }: LiveRadarShowcaseProps) {
                         {vehicle.code}
                       </span>
                     </div>
-                  </motion.div>
+                  </m.div>
                 );
               })}
             </div>

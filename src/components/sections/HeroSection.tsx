@@ -38,7 +38,7 @@ export async function HeroSection({ locale }: HeroSectionProps) {
               location="hero_primary"
               label={t('primaryCta')}
               locale={locale}
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c74700] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#c74700]/30 transition hover:-translate-y-0.5 hover:bg-[#ad3d00] active:translate-y-0"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FB6602] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#FB6602]/30 transition hover:-translate-y-0.5 hover:bg-[#e25b00] active:translate-y-0"
             >
               <Download className="h-5 w-5" />
               <span>{t('primaryCta')}</span>

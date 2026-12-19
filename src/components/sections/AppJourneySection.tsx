@@ -519,7 +519,7 @@ export function AppJourneySection({
 
                         {/* Floating Step Number Badge on Phone Edge */}
                         <div
-                          className={`absolute -top-3 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-white bg-[#c74700] text-sm font-black text-white shadow-lg shadow-[#c74700]/40 ${
+                          className={`absolute -top-3 flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-white bg-[#FB6602] text-sm font-black text-white shadow-lg shadow-[#FB6602]/40 ${
                             phoneOnRight ? '-left-3' : '-right-3'
                           }`}
                         >
@@ -645,7 +645,7 @@ export function AppJourneySection({
             location="app_journey_section"
             label={ctaLabel}
             locale={locale}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c74700] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-[#c74700]/30 transition hover:-translate-y-0.5 hover:bg-[#ad3d00]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FB6602] px-8 py-4 text-base font-extrabold text-white shadow-xl shadow-[#FB6602]/30 transition hover:-translate-y-0.5 hover:bg-[#e25b00]"
           >
             <Download className="h-5 w-5" />
             <span>{ctaLabel}</span>

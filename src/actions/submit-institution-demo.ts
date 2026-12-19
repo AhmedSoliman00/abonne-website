@@ -2,6 +2,7 @@
 
 import { z } from 'zod';
 import { sendMetaCapiLeadEvent } from '@/lib/meta-capi';
+import { syncLeadToAbonneApi } from '@/lib/abonne-leads-api';
 
 const institutionDemoSchema = z.object({
   institutionName: z
@@ -106,6 +107,15 @@ export async function submitInstitutionDemo(
   });
 
   await Promise.allSettled([
+    syncLeadToAbonneApi({
+      type: 'institution',
+      name: data.institutionName,
+      institutionName: data.institutionName,
+      phone: data.phone,
+      planType: data.planType,
+      locale: data.locale,
+      source: 'website_institutions',
+    }),
     notifyAdminViaEvolution(data),
     sendMetaCapiLeadEvent({
       phone: data.phone,

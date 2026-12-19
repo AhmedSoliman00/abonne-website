@@ -57,16 +57,15 @@ export function trackDownloadRedirect(
 }
 
 export function trackLeadSubmit(params: {
-  hasEmail: boolean;
-  hasSchool: boolean;
-  deliveryChannel: 'whatsapp' | 'download';
+  hasNotes: boolean;
+  deliveryChannel: 'whatsapp' | 'saved';
   locale: string;
 }) {
   try {
     track('lead_submit', params);
     window.fbq?.('track', 'Lead', {
-      content_name: 'Abonne Child Bus Safety Guide',
-      has_school: params.hasSchool,
+      content_name: 'Abonne Private Driver Tracking Request',
+      has_notes: params.hasNotes,
       locale: params.locale,
     });
   } catch {

@@ -21,7 +21,6 @@ import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
 import { InstitutionsBannerSection } from '@/components/sections/InstitutionsBannerSection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { ClosingSection } from '@/components/sections/ClosingSection';
-import { SOCIAL_PROOF_PLACEHOLDERS } from '@/config/social-proof';
 import { getSiteUrl } from '@/lib/seo';
 import { buildHowToJsonLd, type FaqItem } from '@/lib/schema';
 
@@ -96,11 +95,6 @@ export default async function HomePage({
     })),
   });
 
-  const numberLocale = locale === 'ar' ? 'ar-EG' : 'en-US';
-  const reviewsFormatted = SOCIAL_PROOF_PLACEHOLDERS.reviewsCount.toLocaleString(
-    numberLocale,
-  );
-
   return (
     <div className="flex min-h-screen flex-col">
       <script
@@ -136,16 +130,9 @@ export default async function HomePage({
           />
 
           <GuideSection
-            locale={locale}
             eyebrow={tGuide('eyebrow')}
             empathy={tGuide('empathy')}
             authority={tGuide('authority')}
-            schoolsLabel={tGuide('stats.schoolsLabel')}
-            tripsLabel={tGuide('stats.tripsLabel')}
-            ratingLabel={tGuide('stats.ratingLabel')}
-            reviewsSub={tGuide('stats.reviewsSub', { count: reviewsFormatted })}
-            placeholderBadge={tGuide('stats.placeholderBadge')}
-            partnersHeading={tGuide('partnersHeading')}
           />
 
           <AppJourneySection
@@ -168,7 +155,7 @@ export default async function HomePage({
           />
         </StoryExperience>
 
-        {/* 6. Transitional Lead Generator (WhatsApp + PDF) */}
+        {/* 6. Private Driver & Own Car Service Activation Lead Form */}
         <LeadMagnetSection
           locale={locale}
           copy={{
@@ -178,18 +165,22 @@ export default async function HomePage({
             coverTag: tLead('coverTag'),
             coverTitle: tLead('coverTitle'),
             coverSubtitle: tLead('coverSubtitle'),
+            visualDriverBadge: tLead('visualDriverBadge'),
+            visualEta: tLead('visualEta'),
+            visualStatus: tLead('visualStatus'),
+            nameLabel: tLead('nameLabel'),
+            namePlaceholder: tLead('namePlaceholder'),
             phoneLabel: tLead('phoneLabel'),
             phonePlaceholder: tLead('phonePlaceholder'),
-            emailLabel: tLead('emailLabel'),
-            emailPlaceholder: tLead('emailPlaceholder'),
-            schoolLabel: tLead('schoolLabel'),
-            schoolPlaceholder: tLead('schoolPlaceholder'),
+            driverPhoneLabel: tLead('driverPhoneLabel'),
+            driverPhonePlaceholder: tLead('driverPhonePlaceholder'),
+            notesLabel: tLead('notesLabel'),
+            notesPlaceholder: tLead('notesPlaceholder'),
             submitButton: tLead('submitButton'),
             submitting: tLead('submitting'),
             successTitle: tLead('successTitle'),
             successWhatsApp: tLead('successWhatsApp'),
             successFallback: tLead('successFallback'),
-            downloadPdf: tLead('downloadPdf'),
             errorGeneric: tLead('errorGeneric'),
           }}
         />

@@ -8,7 +8,7 @@
     "problem": "Why Abonne",
     "howItWorks": "How It Works",
     "benefits": "Benefits",
-    "guide": "Safety Guide",
+    "guide": "Have a Driver?",
     "institutions": "For Institutions",
     "cta": "Download Abonne Free",
     "ctaShort": "Get App",
@@ -18,7 +18,7 @@
     "headline": "Not sure who's driving your child, or where they are right now?\nAbonne is with you every ride",
     "subheadline": "Fixed transit doesn't always match your schedule, and private rides often leave you without updates. With Abonne, set your child's route yourself, receive offers from verified drivers, subscribe, and track every trip live with instant alerts and support by your side.",
     "primaryCta": "Download Abonne Free",
-    "secondaryCta": "Get the Child Transit Safety Guide",
+    "secondaryCta": "Have a Driver & Car? Activate Tracking",
     "livePillTitle": "Bus is 4 minutes away",
     "livePillSubtitle": "Heading to school gate • Live GPS",
     "trustNote": "Free for parents • Available on iOS & Android",
@@ -177,25 +177,29 @@
     ]
   },
   "leadMagnet": {
-    "badge": "Free Parent Resource",
-    "title": "Not sure if your child's school supports Abonne yet?",
-    "description": "Get our free guide on WhatsApp: “5 Safety Standards Every Parent Should Verify in School & Club Buses”.",
-    "coverTag": "Parent Guide • PDF",
-    "coverTitle": "5 Safety Standards for School & Club Buses",
-    "coverSubtitle": "A practical checklist for every family",
+    "badge": "For Your Own Driver & Car",
+    "title": "Already have a private driver & car and want to use Abonne?",
+    "description": "No need to change the driver you already trust — connect your own driver and car to Abonne for live GPS tracking, instant pickup & drop-off alerts, and full peace of mind on every ride.",
+    "coverTag": "Your Own Driver • Abonne Live",
+    "coverTitle": "Your trusted driver & car — now with live GPS peace of mind",
+    "coverSubtitle": "Activate real-time tracking & alerts in minutes",
+    "visualDriverBadge": "Your Driver • Live GPS",
+    "visualEta": "Heading to school • 4 mins away",
+    "visualStatus": "Live tracking + instant arrival alert",
+    "nameLabel": "Parent Name",
+    "namePlaceholder": "e.g. Ahmed Mahmoud",
     "phoneLabel": "WhatsApp Number",
     "phonePlaceholder": "e.g. 01012345678 or +2010...",
-    "emailLabel": "Email Address (optional)",
-    "emailPlaceholder": "name@example.com",
-    "schoolLabel": "School or Club Name (optional)",
-    "schoolPlaceholder": "So we can reach out to onboard them",
-    "submitButton": "Send Guide on WhatsApp",
-    "submitting": "Sending...",
-    "successTitle": "Your guide is on the way!",
-    "successWhatsApp": "We just sent the PDF guide to your WhatsApp, and you can also download it directly here:",
-    "successFallback": "Download your PDF guide right away below (and we saved your request):",
-    "downloadPdf": "Download PDF Guide Now",
-    "errorGeneric": "Something went wrong. Please check your WhatsApp number and try again."
+    "driverPhoneLabel": "Driver's Mobile Number (optional)",
+    "driverPhonePlaceholder": "e.g. 01098765432",
+    "notesLabel": "Area or Car & Trip Details (optional)",
+    "notesPlaceholder": "e.g. New Cairo — private driver & family car for 2 children's school rides",
+    "submitButton": "Contact Me to Activate",
+    "submitting": "Sending request...",
+    "successTitle": "Request received!",
+    "successWhatsApp": "We sent a confirmation on WhatsApp, and our Abonne team will reach out shortly to activate live tracking for your driver and car.",
+    "successFallback": "We saved your details — our Abonne team will contact you on WhatsApp shortly to activate live tracking for your driver and car.",
+    "errorGeneric": "Please enter your name and a valid WhatsApp number, then try again."
   },
   "testimonials": {
     "eyebrow": "Stories of transformation",
@@ -249,9 +253,9 @@
     "qrCaption": "Point your phone camera to scan",
     "appStore": "Download on App Store",
     "googlePlay": "Get it on Google Play",
-    "storeSoon": "Direct store links go live upon release — grab the safety guide on WhatsApp to be notified first.",
+    "storeSoon": "Direct store links go live upon release — if you already have your own driver & car, contact us to activate tracking right away.",
     "backHome": "Back to Homepage",
-    "requestGuide": "Get Safety Guide on WhatsApp"
+    "requestGuide": "Have a Driver & Car? Contact Us"
   },
   "storyHud": {
     "chapters": {
@@ -541,10 +545,6 @@
       {
         "question": "What are the steps to subscribe my child on Abonne?",
         "answer": "It takes 4 steps: 1) Add your child's profile, 2) Customize the route, pickup schedule, and start date, 3) Compare verified driver offers and accept the best fit, and 4) Track every ride live from the Home screen."
-      },
-      {
-        "question": "Where is Abonne available, and which devices are supported?",
-        "answer": "Abonne serves families, schools, nurseries, and clubs across Egypt (including Cairo, Giza, and Alexandria) on both iOS and Android."
       }
     ]
   }

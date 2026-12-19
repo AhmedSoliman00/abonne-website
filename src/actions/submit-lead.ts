@@ -2,27 +2,32 @@
 
 import { z } from 'zod';
 import { sendMetaCapiLeadEvent } from '@/lib/meta-capi';
+import { syncLeadToAbonneApi } from '@/lib/abonne-leads-api';
 
 const leadSchema = z.object({
+  parentName: z
+    .string()
+    .trim()
+    .min(2, 'invalid_name')
+    .max(120, 'invalid_name'),
   phone: z
     .string()
     .trim()
     .min(8, 'invalid_phone')
     .max(24, 'invalid_phone'),
-  email: z
+  driverPhone: z
     .string()
     .trim()
-    .email('invalid_email')
+    .max(24, 'invalid_driver_phone')
     .optional()
     .or(z.literal('')),
-  schoolName: z.string().trim().max(120).optional().or(z.literal('')),
+  notes: z.string().trim().max(800).optional().or(z.literal('')),
   locale: z.enum(['ar', 'en']).default('ar'),
 });
 
 export interface SubmitLeadResult {
   ok: boolean;
-  deliveryChannel: 'whatsapp' | 'download';
-  downloadUrl: string;
+  deliveryChannel: 'whatsapp' | 'saved';
   errorCode?: string;
 }
 
@@ -49,10 +54,10 @@ function normalizeWhatsAppNumber(raw: string): string | null {
   return null;
 }
 
-async function deliverGuideViaEvolution(params: {
+async function sendConfirmationViaEvolution(params: {
   number: string;
+  parentName: string;
   locale: 'ar' | 'en';
-  guideUrl: string;
 }): Promise<boolean> {
   const apiUrl = process.env.EVOLUTION_API_URL?.replace(/\/$/, '');
   const apiKey = process.env.EVOLUTION_API_KEY;
@@ -62,38 +67,11 @@ async function deliverGuideViaEvolution(params: {
     return false;
   }
 
-  const caption =
+  const text =
     params.locale === 'ar'
-      ? `أهلاً بك في Abonne 🚌✨\n\nإليك دليل «٥ معايير أمان لازم تتأكد منها في باصات المدارس والنوادي».\nتقدر تحمّل التطبيق مجاناً لمتابعة رحلة طفلك لحظة بلحظة: ${process.env.NEXT_PUBLIC_SITE_URL || 'https://abonne.site'}/ar/download`
-      : `Welcome to Abonne 🚌✨\n\nHere is your free guide: "5 Safety Standards Every Parent Should Verify in School & Club Buses".\nDownload Abonne free: ${process.env.NEXT_PUBLIC_SITE_URL || 'https://abonne.site'}/en/download`;
+      ? `أهلاً ${params.parentName} في Abonne 🚗✨\n\nاستلمنا طلبك لتفعيل خدمة التتبّع المباشر والإشعارات على سواقك وعربيتك الخاصة.\nسيتواصل معك فريق Abonne خلال ساعات قليلة لتفعيل الحساب بكل سهولة.`
+      : `Welcome ${params.parentName} to Abonne 🚗✨\n\nWe received your request to activate live GPS tracking and arrival alerts for your own private driver & car.\nOur team will reach out shortly to get you set up.`;
 
-  // Attempt 1: sendMedia with PDF document URL (Evolution API v2)
-  try {
-    const mediaRes = await fetch(`${apiUrl}/message/sendMedia/${instance}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        apikey: apiKey,
-      },
-      body: JSON.stringify({
-        number: params.number,
-        mediatype: 'document',
-        mimetype: 'application/pdf',
-        fileName: 'Abonne-Child-Transit-Safety-Guide.pdf',
-        media: params.guideUrl,
-        caption,
-      }),
-      signal: AbortSignal.timeout(6000),
-    });
-
-    if (mediaRes.ok) {
-      return true;
-    }
-  } catch {
-    // Fall back to sendText
-  }
-
-  // Attempt 2: sendText fallback with direct download link
   try {
     const textRes = await fetch(`${apiUrl}/message/sendText/${instance}`, {
       method: 'POST',
@@ -103,7 +81,7 @@ async function deliverGuideViaEvolution(params: {
       },
       body: JSON.stringify({
         number: params.number,
-        text: `${caption}\n\n📄 ${params.guideUrl}`,
+        text,
       }),
       signal: AbortSignal.timeout(5000),
     });
@@ -113,34 +91,46 @@ async function deliverGuideViaEvolution(params: {
   }
 }
 
-async function syncLeadToAbonneApi(payload: {
+async function notifyAdminParentLeadViaEvolution(params: {
+  parentName: string;
   phone: string;
-  email?: string;
-  schoolName?: string;
+  driverPhone?: string;
+  notes?: string;
   locale: 'ar' | 'en';
 }): Promise<void> {
-  const apiUrl = process.env.ABONNE_API_URL?.replace(/\/$/, '');
-  if (!apiUrl) return;
+  const apiUrl = process.env.EVOLUTION_API_URL?.replace(/\/$/, '');
+  const apiKey = process.env.EVOLUTION_API_KEY;
+  const adminNumber = process.env.ADMIN_WHATSAPP_NUMBER?.replace(/\D/g, '');
+  const instance = process.env.EVOLUTION_INSTANCE || 'abonne';
+
+  if (!apiUrl || !apiKey || !adminNumber) {
+    return;
+  }
+
+  const lines = [
+    `🚗 *New Parent Private-Driver Lead*`,
+    `• Name: ${params.parentName}`,
+    `• Parent WhatsApp: ${params.phone}`,
+    params.driverPhone ? `• Driver Mobile: ${params.driverPhone}` : null,
+    params.notes ? `• Details: ${params.notes}` : null,
+    `• Locale: ${params.locale.toUpperCase()}`,
+  ].filter(Boolean);
 
   try {
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/json',
-    };
-    if (process.env.ABONNE_LEADS_SECRET) {
-      headers['x-leads-secret'] = process.env.ABONNE_LEADS_SECRET;
-    }
-
-    await fetch(`${apiUrl}/public/leads`, {
+    await fetch(`${apiUrl}/message/sendText/${instance}`, {
       method: 'POST',
-      headers,
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: apiKey,
+      },
       body: JSON.stringify({
-        ...payload,
-        source: 'website_safety_guide',
+        number: adminNumber,
+        text: lines.join('\n'),
       }),
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(5000),
     });
   } catch {
-    // Non-blocking sync
+    // Non-blocking notification
   }
 }
 
@@ -149,21 +139,20 @@ export async function submitLead(
   formData: FormData,
 ): Promise<SubmitLeadResult> {
   const raw = {
+    parentName: String(formData.get('parentName') ?? ''),
     phone: String(formData.get('phone') ?? ''),
-    email: String(formData.get('email') ?? ''),
-    schoolName: String(formData.get('schoolName') ?? ''),
+    driverPhone: String(formData.get('driverPhone') ?? ''),
+    notes: String(formData.get('notes') ?? ''),
     locale: String(formData.get('locale') ?? 'ar'),
   };
 
   const parsed = leadSchema.safeParse(raw);
-  const downloadPath = '/guides/abonne-safety-guide.pdf';
 
   if (!parsed.success) {
     return {
       ok: false,
-      deliveryChannel: 'download',
-      downloadUrl: downloadPath,
-      errorCode: 'validation_failed',
+      deliveryChannel: 'saved',
+      errorCode: parsed.error.issues[0]?.message || 'validation_failed',
     };
   }
 
@@ -171,41 +160,47 @@ export async function submitLead(
   if (!normalizedPhone) {
     return {
       ok: false,
-      deliveryChannel: 'download',
-      downloadUrl: downloadPath,
+      deliveryChannel: 'saved',
       errorCode: 'invalid_phone',
     };
   }
 
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || 'https://abonne.site'
-  ).replace(/\/$/, '');
-  const fullGuideUrl = `${siteUrl}${downloadPath}`;
+  const rawDriverPhone = parsed.data.driverPhone?.trim();
+  const normalizedDriverPhone = rawDriverPhone
+    ? normalizeWhatsAppNumber(rawDriverPhone) || rawDriverPhone
+    : undefined;
 
   const [delivered] = await Promise.all([
-    deliverGuideViaEvolution({
+    sendConfirmationViaEvolution({
       number: normalizedPhone,
+      parentName: parsed.data.parentName,
       locale: parsed.data.locale,
-      guideUrl: fullGuideUrl,
+    }),
+    notifyAdminParentLeadViaEvolution({
+      parentName: parsed.data.parentName,
+      phone: normalizedPhone,
+      driverPhone: normalizedDriverPhone,
+      notes: parsed.data.notes || undefined,
+      locale: parsed.data.locale,
     }),
     syncLeadToAbonneApi({
+      type: 'parent',
+      name: parsed.data.parentName,
       phone: normalizedPhone,
-      email: parsed.data.email || undefined,
-      schoolName: parsed.data.schoolName || undefined,
+      driverPhone: normalizedDriverPhone,
+      notes: parsed.data.notes || undefined,
       locale: parsed.data.locale,
+      source: 'website_private_driver',
     }),
     sendMetaCapiLeadEvent({
       phone: normalizedPhone,
-      email: parsed.data.email || undefined,
-      schoolName: parsed.data.schoolName || undefined,
+      schoolName: parsed.data.notes || 'Private Driver Service',
       locale: parsed.data.locale,
     }),
   ]);
 
   return {
     ok: true,
-    deliveryChannel: delivered ? 'whatsapp' : 'download',
-    downloadUrl: downloadPath,
+    deliveryChannel: delivered ? 'whatsapp' : 'saved',
   };
 }
-
