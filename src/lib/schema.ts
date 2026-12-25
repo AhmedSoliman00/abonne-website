@@ -1,4 +1,5 @@
 import type { AppLocale } from '@/i18n/routing';
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/config/app-stores';
 
 export interface FaqItem {
   question: string;
@@ -27,8 +28,8 @@ export function buildRootGraphJsonLd({
 }) {
   const isAr = locale === 'ar';
   const sameAs = [
-    process.env.NEXT_PUBLIC_APP_STORE_URL,
-    process.env.NEXT_PUBLIC_PLAY_STORE_URL,
+    APP_STORE_URL,
+    PLAY_STORE_URL,
     process.env.NEXT_PUBLIC_FACEBOOK_URL,
     process.env.NEXT_PUBLIC_INSTAGRAM_URL,
     process.env.NEXT_PUBLIC_LINKEDIN_URL,
@@ -95,7 +96,8 @@ export function buildRootGraphJsonLd({
         description,
         url: `${siteUrl}/${locale}/download`,
         downloadUrl: `${siteUrl}/api/download`,
-        installUrl: `${siteUrl}/${locale}/download`,
+        installUrl: [APP_STORE_URL, PLAY_STORE_URL],
+        sameAs: [APP_STORE_URL, PLAY_STORE_URL],
         image: `${siteUrl}/brand/og-whatsapp-card.jpg`,
         screenshot: `${siteUrl}/images/hero-family.webp`,
         featureList: isAr

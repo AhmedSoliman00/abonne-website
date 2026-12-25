@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { TrackedCtaLink } from '@/components/analytics/TrackedCtaLink';
+import { StoreBadges } from '@/components/ui/StoreBadges';
 import { Download } from 'lucide-react';
 
 interface ClosingSectionProps {
@@ -27,7 +28,7 @@ export function ClosingSection({
           <p className="text-base leading-relaxed text-white/80 sm:text-lg">
             {subheadline}
           </p>
-          <div className="pt-2">
+          <div className="space-y-4 pt-2">
             <TrackedCtaLink
               href="/download"
               location="closing_banner"
@@ -38,6 +39,7 @@ export function ClosingSection({
               <Download className="h-5 w-5" />
               <span>{ctaLabel}</span>
             </TrackedCtaLink>
+            <StoreBadges location="closing" locale={locale} variant="dark" />
           </div>
         </div>
 

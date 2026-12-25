@@ -1,19 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/config/app-stores';
 
 export function GET(request: NextRequest) {
   const ua = (request.headers.get('user-agent') || '').toLowerCase();
-  const appStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
-  const playStoreUrl = process.env.NEXT_PUBLIC_PLAY_STORE_URL;
 
   const isIos = /iphone|ipad|ipod/.test(ua);
   const isAndroid = /android/.test(ua);
 
-  if (isIos && appStoreUrl) {
-    return NextResponse.redirect(appStoreUrl, 307);
+  if (isIos && APP_STORE_URL) {
+    return NextResponse.redirect(APP_STORE_URL, 307);
   }
 
-  if (isAndroid && playStoreUrl) {
-    return NextResponse.redirect(playStoreUrl, 307);
+  if (isAndroid && PLAY_STORE_URL) {
+    return NextResponse.redirect(PLAY_STORE_URL, 307);
   }
 
   const localeCookie = request.cookies.get('NEXT_LOCALE')?.value;

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { trackDownloadRedirect } from '@/lib/analytics';
 import { ArrowRight, ExternalLink, Smartphone } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
+import { AppleStoreIcon, GooglePlayIcon } from '@/components/ui/StoreBadges';
 
 interface DownloadClientProps {
   locale: 'ar' | 'en';
@@ -83,8 +84,10 @@ export function DownloadClient({
             href={appStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackDownloadRedirect('ios', locale)}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#2c4059] px-7 py-4 text-sm font-extrabold text-white shadow-lg transition hover:bg-[#1e2d40]"
           >
+            <AppleStoreIcon className="h-5 w-5" />
             <span>{copy.appStore}</span>
             <ExternalLink className="h-4 w-4" />
           </a>
@@ -99,8 +102,10 @@ export function DownloadClient({
             href={playStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackDownloadRedirect('android', locale)}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ef7b3e] px-7 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#ef7b3e]/25 transition hover:bg-[#dc682c]"
           >
+            <GooglePlayIcon className="h-5 w-5" />
             <span>{copy.googlePlay}</span>
             <ExternalLink className="h-4 w-4" />
           </a>

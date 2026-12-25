@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { DownloadClient } from '@/components/download/DownloadClient';
 import { Link } from '@/i18n/navigation';
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/config/app-stores';
 import { buildPageMetadata, getSiteUrl } from '@/lib/seo';
 import { buildBreadcrumbJsonLd } from '@/lib/schema';
 
@@ -73,8 +74,8 @@ export default async function DownloadPage({
             <DownloadClient
               locale={locale}
               qrDataUrl={qrDataUrl}
-              appStoreUrl={process.env.NEXT_PUBLIC_APP_STORE_URL || undefined}
-              playStoreUrl={process.env.NEXT_PUBLIC_PLAY_STORE_URL || undefined}
+              appStoreUrl={APP_STORE_URL}
+              playStoreUrl={PLAY_STORE_URL}
               copy={{
                 detectedIos: t('detectedIos'),
                 detectedAndroid: t('detectedAndroid'),

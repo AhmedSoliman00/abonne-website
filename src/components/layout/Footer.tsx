@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { StoreBadges } from '@/components/ui/StoreBadges';
 
 interface FooterProps {
   locale: 'ar' | 'en';
@@ -30,6 +31,12 @@ export async function Footer({ locale }: FooterProps) {
               </span>
             </div>
             <p className="text-base font-bold text-white/90">{t('tagline')}</p>
+            <StoreBadges
+              location="footer"
+              locale={locale}
+              variant="dark"
+              size="sm"
+            />
           </div>
 
           <div className="space-y-3">

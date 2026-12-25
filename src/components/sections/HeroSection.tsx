@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 import { TrackedCtaLink } from '@/components/analytics/TrackedCtaLink';
+import { StoreBadges } from '@/components/ui/StoreBadges';
 import { ArrowDownLeft, ArrowDownRight, Download, ShieldCheck } from 'lucide-react';
 
 interface HeroSectionProps {
@@ -52,6 +53,8 @@ export async function HeroSection({ locale }: HeroSectionProps) {
               <ArrowIcon className="h-4 w-4" />
             </a>
           </div>
+
+          <StoreBadges location="hero" locale={locale} variant="light" />
 
           <p className="flex items-center gap-2 text-xs font-semibold text-[#2c4059]/75">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
