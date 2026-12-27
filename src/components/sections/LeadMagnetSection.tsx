@@ -64,12 +64,12 @@ export function LeadMagnetSection({ locale, copy }: LeadMagnetSectionProps) {
   return (
     <section
       id="lead-guide"
-      className="relative bg-gradient-to-b from-[#fcfaf8] to-[#fff4e6] px-4 py-20 sm:px-6 sm:py-24 lg:px-8"
+      className="relative overflow-x-clip bg-gradient-to-b from-[#fcfaf8] to-[#fff4e6] px-4 py-16 sm:px-6 sm:py-24 lg:px-8"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-[2.5rem] border border-[#ef7b3e]/20 bg-white p-7 shadow-2xl shadow-[#2c4059]/8 sm:p-12 lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-8 overflow-hidden rounded-[2rem] border border-[#ef7b3e]/20 bg-white p-5 shadow-2xl shadow-[#2c4059]/8 sm:gap-10 sm:rounded-[2.5rem] sm:p-10 lg:grid-cols-12 lg:p-12">
         {/* Visual Card: Private Driver & Family Car Connected to Abonne Live Tracking */}
-        <div className="lg:col-span-5">
-          <div className="relative mx-auto flex aspect-[3/4] max-w-sm flex-col justify-between overflow-hidden rounded-3xl border border-[#051D3F]/15 bg-gradient-to-b from-[#051D3F] via-[#0d2b57] to-[#13386b] p-6 text-white shadow-2xl shadow-[#051D3F]/25">
+        <div className="w-full min-w-0 lg:col-span-5">
+          <div className="relative mx-auto flex w-full max-w-sm flex-col justify-between overflow-hidden rounded-3xl border border-[#051D3F]/15 bg-gradient-to-b from-[#051D3F] via-[#0d2b57] to-[#13386b] p-5 text-start text-white shadow-2xl shadow-[#051D3F]/25 sm:aspect-[3/4] sm:p-6">
             {/* Ambient warm sunlight & emerald telemetry glow */}
             <div
               aria-hidden="true"
@@ -192,8 +192,8 @@ export function LeadMagnetSection({ locale, copy }: LeadMagnetSectionProps) {
         </div>
 
         {/* Form Column */}
-        <div className="space-y-6 lg:col-span-7">
-          <div>
+        <div className="w-full min-w-0 space-y-6 lg:col-span-7">
+          <div className="mx-auto max-w-xl text-center lg:mx-0 lg:max-w-none lg:text-start">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FB6602]/12 px-3.5 py-1 text-xs font-bold text-[#c25319]">
               <ShieldCheck className="h-3.5 w-3.5" />
               {copy.badge}
@@ -207,7 +207,7 @@ export function LeadMagnetSection({ locale, copy }: LeadMagnetSectionProps) {
           </div>
 
           {state?.ok ? (
-            <div className="space-y-3 rounded-3xl border border-emerald-200 bg-emerald-50/80 p-6">
+            <div className="mx-auto w-full max-w-xl space-y-3 rounded-3xl border border-emerald-200 bg-emerald-50/80 p-6 text-start lg:mx-0 lg:max-w-none">
               <div className="flex items-center gap-3 text-emerald-800">
                 <CheckCircle2 className="h-6 w-6 shrink-0 text-emerald-600" />
                 <h3 className="text-lg font-extrabold">{copy.successTitle}</h3>
@@ -227,7 +227,7 @@ export function LeadMagnetSection({ locale, copy }: LeadMagnetSectionProps) {
                   hasNotes: Boolean(String(fd.get('notes') ?? '').trim()),
                 };
               }}
-              className="space-y-4"
+              className="mx-auto w-full max-w-xl space-y-4 text-start lg:mx-0 lg:max-w-none"
             >
               <input type="hidden" name="locale" value={locale} />
 
@@ -265,7 +265,7 @@ export function LeadMagnetSection({ locale, copy }: LeadMagnetSectionProps) {
                     required
                     autoComplete="tel"
                     placeholder={copy.phonePlaceholder}
-                    className="w-full rounded-2xl border border-[#2c4059]/20 bg-[#fcfaf8] px-4 py-3.5 text-sm font-medium text-[#2c4059] outline-none transition focus:border-[#FB6602] focus:ring-2 focus:ring-[#FB6602]/20"
+                    className="w-full rounded-2xl border border-[#2c4059]/20 bg-[#fcfaf8] px-4 py-3.5 text-sm font-medium text-[#2c4059] outline-none transition focus:border-[#FB6602] focus:ring-2 focus:ring-[#FB6602]/20 rtl:text-right"
                   />
                 </div>
 
@@ -282,7 +282,7 @@ export function LeadMagnetSection({ locale, copy }: LeadMagnetSectionProps) {
                     type="tel"
                     dir="ltr"
                     placeholder={copy.driverPhonePlaceholder}
-                    className="w-full rounded-2xl border border-[#2c4059]/20 bg-[#fcfaf8] px-4 py-3.5 text-sm font-medium text-[#2c4059] outline-none transition focus:border-[#FB6602] focus:ring-2 focus:ring-[#FB6602]/20"
+                    className="w-full rounded-2xl border border-[#2c4059]/20 bg-[#fcfaf8] px-4 py-3.5 text-sm font-medium text-[#2c4059] outline-none transition focus:border-[#FB6602] focus:ring-2 focus:ring-[#FB6602]/20 rtl:text-right"
                   />
                 </div>
 
@@ -309,23 +309,25 @@ export function LeadMagnetSection({ locale, copy }: LeadMagnetSectionProps) {
                 </p>
               )}
 
-              <button
-                type="submit"
-                disabled={isPending}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FB6602] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#FB6602]/25 transition hover:bg-[#e25b00] disabled:opacity-65 sm:w-auto"
-              >
-                {isPending ? (
-                  <>
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                    <span>{copy.submitting}</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="h-4 w-4" />
-                    <span>{copy.submitButton}</span>
-                  </>
-                )}
-              </button>
+              <div className="flex justify-center lg:justify-start">
+                <button
+                  type="submit"
+                  disabled={isPending}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FB6602] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#FB6602]/25 transition hover:bg-[#e25b00] disabled:opacity-65 sm:w-auto"
+                >
+                  {isPending ? (
+                    <>
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <span>{copy.submitting}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>{copy.submitButton}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </form>
           )}
         </div>
