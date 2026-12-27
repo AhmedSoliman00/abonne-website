@@ -170,12 +170,7 @@ export default async function InstitutionsPage({
           />
 
           <div className="relative z-10 mx-auto max-w-5xl text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#FB6602]/35 bg-[#FB6602]/15 px-4 py-1.5 text-xs font-extrabold text-[#ffb07a]">
-              <Building2 className="h-3.5 w-3.5" />
-              <span>{inst.hero.eyebrow}</span>
-            </div>
-
-            <h1 className="mx-auto mt-6 max-w-4xl text-3xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl">
+            <h1 className="mx-auto max-w-4xl text-3xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl">
               {inst.hero.headline}
             </h1>
 
@@ -221,10 +216,7 @@ export default async function InstitutionsPage({
         <section className="relative bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-block rounded-full bg-[#051D3F]/8 px-3.5 py-1 text-xs font-extrabold text-[#051D3F]">
-                {inst.plans.eyebrow}
-              </span>
-              <h2 className="mt-3 text-2xl font-black text-[#051D3F] sm:text-4xl">
+              <h2 className="text-2xl font-black text-[#051D3F] sm:text-4xl">
                 {inst.plans.headline}
               </h2>
             </div>
@@ -305,10 +297,7 @@ export default async function InstitutionsPage({
         <section className="relative bg-[#051D3F] px-4 py-20 text-white sm:px-6 sm:py-24 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-3xl text-center">
-              <span className="inline-block rounded-full border border-[#FB6602]/35 bg-[#FB6602]/15 px-3.5 py-1 text-xs font-extrabold text-[#ffb07a]">
-                {inst.uniqueness.eyebrow}
-              </span>
-              <h2 className="mt-3 text-2xl font-black text-white sm:text-4xl">
+              <h2 className="text-2xl font-black text-white sm:text-4xl">
                 {inst.uniqueness.headline}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-white/75 sm:text-base">
@@ -344,10 +333,7 @@ export default async function InstitutionsPage({
         <section className="relative bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto max-w-2xl text-center">
-              <span className="inline-block rounded-full bg-[#FB6602]/12 px-3.5 py-1 text-xs font-extrabold text-[#c25319]">
-                {inst.whyMatters.eyebrow}
-              </span>
-              <h2 className="mt-3 text-2xl font-black text-[#051D3F] sm:text-4xl">
+              <h2 className="text-2xl font-black text-[#051D3F] sm:text-4xl">
                 {inst.whyMatters.headline}
               </h2>
             </div>
@@ -406,7 +392,6 @@ export default async function InstitutionsPage({
         {/* 7. Institutional FAQs + FAQPage JSON-LD */}
         <FaqSection
           id="institutions-faq"
-          eyebrow={inst.faq.eyebrow}
           headline={inst.faq.headline}
           subheadline={inst.faq.subheadline}
           items={inst.faq.items}

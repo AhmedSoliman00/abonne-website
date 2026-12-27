@@ -3,7 +3,7 @@ import { buildFaqJsonLd, type FaqItem } from '@/lib/schema';
 
 interface FaqSectionProps {
   id?: string;
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   subheadline: string;
   items: FaqItem[];
@@ -30,11 +30,15 @@ export function FaqSection({
 
       <div className="mx-auto max-w-4xl">
         <div className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FB6602]/12 px-3.5 py-1 text-xs font-bold text-[#c25319]">
-            <HelpCircle className="h-3.5 w-3.5" />
-            {eyebrow}
-          </span>
-          <h2 className="mt-3 text-2xl font-black text-[#2c4059] sm:text-4xl">
+          {eyebrow && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FB6602]/12 px-3.5 py-1 text-xs font-bold text-[#c25319]">
+              <HelpCircle className="h-3.5 w-3.5" />
+              {eyebrow}
+            </span>
+          )}
+          <h2
+            className={`${eyebrow ? 'mt-3 ' : ''}text-2xl font-black text-[#2c4059] sm:text-4xl`}
+          >
             {headline}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#2c4059]/75 sm:text-base">

@@ -6,7 +6,6 @@ import {
   Bus,
   CheckCircle2,
   Lock,
-  Radio,
   School,
   UserCheck,
   Users,
@@ -22,7 +21,7 @@ export interface RadarVehicleItem {
 }
 
 export interface LiveRadarCopy {
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   subheadline: string;
   fleetTab: string;
@@ -88,11 +87,7 @@ export function LiveRadarShowcase({ locale, copy }: LiveRadarShowcaseProps) {
       <div className="mx-auto max-w-6xl">
         {/* Section Heading */}
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FB6602]/12 px-3.5 py-1 text-xs font-extrabold text-[#c25319]">
-            <Radio className="h-3.5 w-3.5 text-[#FB6602]" />
-            <span>{copy.eyebrow}</span>
-          </span>
-          <h2 className="mt-3 text-2xl font-black text-[#051D3F] sm:text-4xl">
+          <h2 className="text-2xl font-black text-[#051D3F] sm:text-4xl">
             {copy.headline}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#2c4059]/80 sm:text-base">

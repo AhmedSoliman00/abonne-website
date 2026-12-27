@@ -8,7 +8,7 @@ import {
 import { Building2, CheckCircle2, Loader2, Phone, Send } from 'lucide-react';
 
 export interface InstitutionDemoCopy {
-  eyebrow: string;
+  eyebrow?: string;
   headline: string;
   subheadline: string;
   institutionLabel: string;
@@ -55,10 +55,7 @@ export function InstitutionDemoForm({ locale, copy }: InstitutionDemoFormProps) 
     >
       <div className="mx-auto max-w-3xl rounded-[2.5rem] border border-[#051D3F]/10 bg-white p-7 shadow-2xl shadow-[#051D3F]/10 sm:p-11">
         <div className="text-center">
-          <span className="inline-block rounded-full bg-[#FB6602]/12 px-3.5 py-1 text-xs font-extrabold text-[#c25319]">
-            {copy.eyebrow}
-          </span>
-          <h2 className="mt-3 text-2xl font-black text-[#051D3F] sm:text-3xl">
+          <h2 className="text-2xl font-black text-[#051D3F] sm:text-3xl">
             {copy.headline}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#2c4059]/80 sm:text-base">
