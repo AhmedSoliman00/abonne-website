@@ -157,8 +157,8 @@ export function StoryExperience({
 
   return (
     <div ref={containerRef} className="relative isolate">
-      {/* Sticky full-viewport 3D backdrop spanning Problem -> Guide -> Plan -> Success */}
-      <div className="pointer-events-none sticky top-0 z-0 h-[100svh] w-full overflow-hidden">
+      {/* Sticky full-viewport 3D backdrop spanning Problem -> Guide -> Plan -> Success (100lvh prevents bottom gap when mobile browser bar collapses) */}
+      <div className="pointer-events-none sticky top-0 z-0 h-[100lvh] w-full overflow-hidden">
         <StoryCanvas
           progressRef={progressRef}
           activeChapter={activeChapter}
@@ -258,39 +258,41 @@ export function StoryExperience({
           </div>
         )}
 
-        {/* Compact Story Chapter HUD Pill */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center px-4">
-          <div className="flex items-center gap-2 rounded-full border border-white/40 bg-white/90 px-4 py-2 text-xs font-semibold text-[#2c4059] shadow-lg backdrop-blur-md">
-            <span
-              className={`h-2.5 w-2.5 rounded-full transition-colors duration-500 ${
-                activeChapter === 'problem'
-                  ? 'bg-slate-400'
-                  : activeChapter === 'success'
-                    ? 'bg-emerald-500'
-                    : 'bg-[#ef7b3e]'
-              }`}
-            />
-            <span>{chapterLabels[activeChapter]}</span>
-            <div className="flex items-center gap-1 ps-2">
-              {CHAPTER_ORDER.map((ch, idx) => (
-                <span
-                  key={ch}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx === activeIndex
-                      ? 'w-5 bg-[#ef7b3e]'
-                      : idx < activeIndex
-                        ? 'w-2 bg-[#2c4059]/60'
-                        : 'w-2 bg-slate-300'
-                  }`}
-                />
-              ))}
+        {/* Compact Story Chapter HUD Pill (tracks 100dvh so it stays visible whether mobile address bar is expanded or collapsed) */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[100dvh]">
+          <div className="absolute inset-x-0 bottom-5 flex justify-center px-4">
+            <div className="flex items-center gap-2 rounded-full border border-white/40 bg-white/90 px-4 py-2 text-xs font-semibold text-[#2c4059] shadow-lg backdrop-blur-md">
+              <span
+                className={`h-2.5 w-2.5 rounded-full transition-colors duration-500 ${
+                  activeChapter === 'problem'
+                    ? 'bg-slate-400'
+                    : activeChapter === 'success'
+                      ? 'bg-emerald-500'
+                      : 'bg-[#ef7b3e]'
+                }`}
+              />
+              <span>{chapterLabels[activeChapter]}</span>
+              <div className="flex items-center gap-1 ps-2">
+                {CHAPTER_ORDER.map((ch, idx) => (
+                  <span
+                    key={ch}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      idx === activeIndex
+                        ? 'w-5 bg-[#ef7b3e]'
+                        : idx < activeIndex
+                          ? 'w-2 bg-[#2c4059]/60'
+                          : 'w-2 bg-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Foreground narrative chapters scrolling smoothly over the sticky 3D canvas */}
-      <div className="relative z-10 -mt-[100svh]">{children}</div>
+      <div className="relative z-10 -mt-[100lvh]">{children}</div>
     </div>
   );
 }
